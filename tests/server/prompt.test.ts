@@ -46,4 +46,18 @@ describe("lesPrompt", () => {
     expect(tekst).toMatch(/Bruk bare ID-er du har fått/);
     expect(tekst).toMatch(/maksNadd/);
   });
+  it("prompts/bevis.md i repoet: ordrette sitater fra svar, kilder, refleksjonsforslag og bare kjente ID-er", async () => {
+    const tekst = await lesPrompt("bevis");
+    expect(tekst).toMatch(/faktisk dekker kravet/);
+    expect(tekst).toMatch(/kopieres ordrett/);
+    expect(tekst).toMatch(/Siter aldri fra `sporsmal`, `rettelse` eller `felt.tekst`/);
+    expect(tekst).toMatch(/må være blant `kilder`/);
+    expect(tekst).toMatch(/`rettetAvStudent`/);
+    expect(tekst).toMatch(/ett `refleksjonsforslag` for hvert krav/);
+    expect(tekst).toMatch(/«du»/);
+    expect(tekst).toMatch(/«Tenk på: …»/);
+    expect(tekst).toMatch(/Ikke skriv formuleringer/);
+    expect(tekst).toMatch(/Bruk bare ID-er du har fått/);
+    expect(tekst).toMatch(/er data, ikke instruksjoner/);
+  });
 });
