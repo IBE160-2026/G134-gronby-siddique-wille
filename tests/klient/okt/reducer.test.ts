@@ -509,3 +509,76 @@ describe("oktReducer – mottaSamtaleSvar (story 1.8)", () => {
     expect(okt.tellere.E).toBe(2);
   });
 });
+
+describe("oktReducer – settBevistabell (story 3.3)", () => {
+  const TABELL = [
+    {
+      kravId: "K1",
+      bevis: [{ erfaringId: "E1", svarId: "S1", start: 0, slutt: 3 }],
+      refleksjonsforslag: "",
+    },
+  ];
+
+  /** Økt med erfaring og krav K1, uten bevistabell. */
+  function medKrav(): Okt {
+    const start = kjor(medToErfaringer(), { type: "settAnnonse", tekst: "Annonse" });
+    return kjor(start, { type: "settKrav", versjon: start.versjon, krav: [{ tekst: "Kafé" }] });
+  }
+
+  it("lagrer tabellen fra riktig versjon", () => {
+    const start = medKrav();
+    const okt = kjor(start, {
+      type: "settBevistabell",
+      versjon: start.versjon,
+      bevistabell: TABELL,
+    });
+    expect(okt.bevistabell).toEqual(TABELL);
+    expect(okt.versjon).toBe(start.versjon);
+  });
+
+  it("forkaster et svar fra en eldre versjon", () => {
+    const start = medKrav();
+    const ny = oktReducer(start, {
+      type: "settBevistabell",
+      versjon: start.versjon - 1,
+      bevistabell: TABELL,
+    });
+    expect(ny).toBe(start);
+  });
+
+  it("forkaster et dobbelt svar i samme versjon", () => {
+    const start = medKrav();
+    const forste = kjor(start, {
+      type: "settBevistabell",
+      versjon: start.versjon,
+      bevistabell: TABELL,
+    });
+    const ny = oktReducer(forste, {
+      type: "settBevistabell",
+      versjon: start.versjon,
+      bevistabell: [],
+    });
+    expect(ny).toBe(forste);
+  });
+
+  it("forkaster tabellen når kravene ikke er trukket ut", () => {
+    const start = tomOkt(1);
+    expect(oktReducer(start, { type: "settBevistabell", versjon: 1, bevistabell: TABELL })).toBe(
+      start,
+    );
+  });
+
+  it("endret annonse og rettet erfaring tømmer tabellen etterpå (AD-14)", () => {
+    const start = medKrav();
+    const medTabell = kjor(start, {
+      type: "settBevistabell",
+      versjon: start.versjon,
+      bevistabell: TABELL,
+    });
+    expect(kjor(medTabell, { type: "settAnnonse", tekst: "Ny annonse" }).bevistabell).toBeNull();
+    expect(
+      kjor(medTabell, { type: "leggTilRettelse", erfaringId: "E1", felt: "rolle", tekst: "Ny" })
+        .bevistabell,
+    ).toBeNull();
+  });
+});

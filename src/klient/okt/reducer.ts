@@ -7,6 +7,7 @@ import {
   type FeltNavn,
   type Krav,
   type Modus,
+  type BevistabellRad,
   type Okt,
 } from "@/kjerne/okt";
 import type { Endring, SamtaleSvar } from "@/kjerne/skjema";
@@ -42,6 +43,8 @@ export type Handling =
   | { type: "slettErfaring"; erfaringId: string }
   | { type: "settAnnonse"; tekst: string }
   | { type: "settKrav"; versjon: number; krav: Omit<Krav, "id">[] }
+  /** Svaret fra `/api/bevis` (story 3.3). Sitatene er allerede verifisert i ruten (AD-6). */
+  | { type: "settBevistabell"; versjon: number; bevistabell: BevistabellRad[] }
   | { type: "nullstill"; arsak: NullstillArsak }
   | { type: "nyOkt" };
 
@@ -117,8 +120,7 @@ export function oktReducer(okt: Okt, handling: Handling): Okt {
     case "leggTilRettelse": {
       const erfaring = okt.erfaringer.find((e) => e.id === handling.erfaringId);
       if (!erfaring) return okt;
-      const naa =
-        handling.felt === "tittel" ? erfaring.tittel : erfaring[handling.felt].tekst;
+      const naa = handling.felt === "tittel" ? erfaring.tittel : erfaring[handling.felt].tekst;
       // Rettelse bare når teksten faktisk endres (AD-5).
       if (naa === handling.tekst) return okt;
 
@@ -199,6 +201,16 @@ export function oktReducer(okt: Okt, handling: Handling): Okt {
         return { ...k, id: neste.id };
       });
       return { ...okt, tellere, krav, bevistabell: null };
+    }
+
+    case "settBevistabell": {
+      if (handling.versjon !== okt.versjon) return okt;
+      // Uten krav finnes det ingenting å koble (krav settes i samme versjon).
+      if (okt.krav === null) return okt;
+      // Én gang per versjon, som settKrav: et dobbelt svar forkastes. En ny
+      // bevistabell krever nullstilling (AD-14), som setter den til null.
+      if (okt.bevistabell !== null) return okt;
+      return { ...okt, bevistabell: handling.bevistabell };
     }
 
     case "nullstill":
