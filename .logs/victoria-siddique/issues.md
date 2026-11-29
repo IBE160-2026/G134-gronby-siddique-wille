@@ -43,7 +43,7 @@
 - [ ] 2026-11-26 [story-1-12-oppsummering](992-2026-11-26-21-37-07-story-1-12-oppsummering.md) — epics.md story 1.12 AC 3: skill 0 (tom tilstand) fra 1–2 (notis) og bruk entall ved 1; gruppen bekrefter
 - [ ] 2026-11-26 [story-1-12-oppsummering](992-2026-11-26-21-37-07-story-1-12-oppsummering.md) — DOM-tester (jsdom/testing-library) av blur → leggTilRettelse og fokus etter sletting på Oppsummering
 - [ ] 2026-11-26 [story-1-12-oppsummering](992-2026-11-26-21-37-07-story-1-12-oppsummering.md) — Epic 2: advarsel eller angre på Oppsummering, fordi retting og sletting nullstiller krav og bevistabell (AD-14)
-- [ ] 2026-11-26 [story-1-12-oppsummering](992-2026-11-26-21-37-07-story-1-12-oppsummering.md) — Samtale-siden mangler egen sidetittel (metadata.title, WCAG 2.4.2)
+- [x] 2026-11-26 [story-1-12-oppsummering](992-2026-11-26-21-37-07-story-1-12-oppsummering.md) — Samtale-siden mangler egen sidetittel (metadata.title, WCAG 2.4.2) (løst 2026-11-29)
 - [x] 2026-11-26 [story-1-6-startside](994-2026-11-26-19-45-13-story-1-6-startside.md) — Ved merge av PR #8: behold Start fra 1.6 i `src/app/page.tsx` (samme kontrakt: `startOkt` + `router.push("/samtale")`) (løst 2026-11-26 i ceb7292)
 - [ ] 2026-11-26 [story-1-6-startside](994-2026-11-26-19-45-13-story-1-6-startside.md) — DOM-test av Start-klikk gjennom `OktProvider` (`nyOkt`/`startOkt` og navigering) når jsdom er på plass
 - [x] 2026-11-26 [story-1-6-startside](994-2026-11-26-19-45-13-story-1-6-startside.md) — Kodegjennomgang av story 1.6 før `done` (løst 2026-11-26 i 70367cb)
@@ -56,3 +56,7 @@
 - [ ] 2026-11-27 [story-2-3-kravliste](991-2026-11-27-12-18-00-story-2-3-kravliste.md) — Story 2.2: forespørselsstatus eller feiltilstand i økten, så «Leser annonsen …» ikke står for alltid (feil, nytt forsøk med samme tekst)
 - [ ] 2026-11-27 [story-2-3-kravliste](991-2026-11-27-12-18-00-story-2-3-kravliste.md) — Story 2.2: krev ikke-tom tekst for krav i `KravModellSvar` eller filtrer i ruten
 - [ ] 2026-11-27 [story-2-3-kravliste](991-2026-11-27-12-18-00-story-2-3-kravliste.md) — Gruppen bekrefter avviket fra EXPERIENCE.md ved tom kravliste og ordlyden for ikke-startet på Krav
+- [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Sjekk Bevistabell i nettleser: kall, feiltoast og «Prøv igjen» (effekten har ingen automatisk test uten DOM)
+- [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Statusregionene på Krav og Bevistabell har tekst ved første rendering; vurder å fylle dem etter mount så skjermlesere kunngjør ventingen
+- [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — UX: foreløpig ordlyd «Bevistabellen er klar.» og teksten uten krav på Bevistabell; mockupens «N av M krav er dekket» er utelatt
+- [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Story 3.4/3.5/3.8 bygger på de merkede plassholderne i kravraddekket.tsx, kravradhull.tsx og venteteksten
