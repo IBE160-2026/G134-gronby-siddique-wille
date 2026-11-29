@@ -2,7 +2,7 @@
 title: 'Story 2.5: Kjernetester for kravuttrekk mot testsett A'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '911720e'
@@ -55,6 +55,22 @@ context:
 **Acceptance Criteria:**
 - Given `tests/kjerne/` og `fasit.json`, when suiten kjøres mot det lagrede demosvaret, then K1–K5 matcher via `nokkelord` og ingen `ikke_krav`-linje er et krav.
 - Given suiten, when den kjøres med `npm test`, then den krever ikke `ANTHROPIC_API_KEY`.
+
+## Review Findings
+
+Kodegjennomgang med bmad-code-review (2026-11-29), fire lag. 0 `decision-needed`, 5 `patch`, resten avvist.
+
+- [x] [Review][Patch] Hovedtesten gjenskapte rutens pipeline; den kjører nå den ekte `POST /api/krav` i demomodus og validerer med `KravSvar` [tests/kjerne/kravfasit.test.ts]
+- [x] [Review][Patch] Tomt `nokkelord` matcher alt; `lesFasit` avviser tomme nøkkelord og ugyldig form [tests/kjerne/fasit.ts]
+- [x] [Review][Patch] Delstrengmatch midt i ord; nøkkelord må nå starte et ord [tests/kjerne/fasit.ts]
+- [x] [Review][Patch] Rekkefølgetesten var ikke i spec-en og kunne krasje; fjernet. `ikke_krav`-sjekken ser nå også etter delstrenger, og tvetydig/dobbelt/tom liste asserter hele resultatet [tests/kjerne/kravfasit.test.ts]
+- [x] [Review][Patch] «Uten nøkkel» var ikke testet; suiten kjøres både uten og med `ANTHROPIC_API_KEY` [tests/kjerne/kravfasit.test.ts]
+
+**Rejected:**
+- Testen sjekker bare at demosvar og fasit stemmer overens, ikke uttrekkskvalitet (BH) — false: det er AC-en; kvalitet mot ekte modell hører til Epic 5 (`tests/eval/`).
+- Fasiten leses fra `process.cwd()` (EC, BH) — low: prosjektkonvensjon.
+- Duplikate ID-er i fasiten, ytterligere nettverksstubber (undici/node:net), ubrukt `status`-felt — low/false: fasiten er fast, og `DemoModell` leser bare filer.
+- Acceptance Auditor: ingen brudd på AC, Always/Never eller matrisen.
 
 ## Verification
 
