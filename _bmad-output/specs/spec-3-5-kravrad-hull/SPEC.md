@@ -30,7 +30,7 @@ Studenten skal se hvilke krav hen ikke har dekning for ennå. Markeringen skal v
 - **CAP-3** Standardforslag i kjernen (AD-7, SM-6)
   - **intent:** Et hull vises aldri uten forslag.
   - **success:**
-    - `kravrader()` setter inn `STANDARD_REFLEKSJON` når forslaget er tomt, bare mellomrom, eller når kravet mangler rad i bevistabellen.
+    - `kravrader()` setter inn `STANDARD_REFLEKSJON` (via `forslagEllerStandard()`) når forslaget er tomt, bare har mellomrom eller usynlige tegn (U+200B–U+200D, U+2060, U+FEFF), eller når kravet mangler rad i bevistabellen.
     - Et ikke-tomt forslag beholdes, trimmet.
     - Kjernetester dekker alle tilfellene.
 
