@@ -36,3 +36,8 @@
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — «Ferdig» (1.11) og «Ny økt» (1.14) gjør ingenting ennå
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — UX godkjenner ordlyden i `MAKS_ERFARINGER_SPORSMAL`
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — DOM-tester for `Samtaleflate` og `Flytskall` (står i deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Ved fletting med 2.2: `PromptNavn` i `src/server/prompt.ts` må bli `"samtale" | "krav" | "bevis"` (kjent konflikt)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Prøv `prompts/bevis.md` mot ekte modell og testsett A
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.5: `STANDARD_REFLEKSJON` i `byggBevistabell`, så et hull aldri får tomt `refleksjonsforslag`
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Vurder ordgrense eller minstelengde for sitater i `verifiserSitat` mot evalueringstestene (står i deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.3/3.8: klientkall til `/api/bevis` og reducer-handling for bevistabellen

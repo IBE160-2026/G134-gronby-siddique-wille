@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 00:00
-last_updated: 11-27-2026 12:10
+last_updated: 11-29-2026 14:30
 project: G134-gronby-siddique-wille
 project_key: NOKEY
 tracking_system: file-system
@@ -64,8 +64,8 @@ development_status:
   2-6-feilhåndtering-ved-kravuttrekk: backlog
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-bevisrute-som-kobler-krav-til-erfaring: backlog
+  epic-3: in-progress
+  3-1-bevisrute-som-kobler-krav-til-erfaring: done
   3-2-sitatverifisering-i-kjernen: review
   3-3-kravrad-dekket-med-bevissitat: backlog
   3-4-vis-i-samtalen: backlog
