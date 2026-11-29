@@ -46,6 +46,15 @@
   summary: Bevisst avvik, ingen handling. Mockupen `mockups/samtale.html` viser chatteksten i Inter, mens `chat-body` er Source Serif 4 i DESIGN.md og i koden.
   evidence: Blind Hunter og Acceptance Auditor. Victoria valgte serif (som i story-AC), og DESIGN.md-tokenet fikk `fontFamily: 'Source Serif 4'` 2026-11-24. Mockupen endres ikke, fordi spines vinner ved konflikt.
 
+## Deferred from: code review of spec-story-1-14-ny-okt (2026-11-26)
+
+- source_spec: `_bmad-output/specs/spec-story-1-14-ny-okt/SPEC.md`
+  summary: Ingen automatisk test for `useBeforeUnload`-lytteren (`src/klient/okt/usebeforeunload.ts`).
+  evidence: Verification Gap. Krever `renderHook` + jsdom + `vi.spyOn(window, 'addEventListener')`, et mønster som ikke finnes i testsuiten. Uten test kan en som fjerner `window.addEventListener`-kallet sende det til prod uten at noen test slår ut.
+- source_spec: `_bmad-output/specs/spec-story-1-14-ny-okt/SPEC.md`
+  summary: Bekreft at fokusbann fungerer uten `AlertDialogTrigger` (programmatisk åpning).
+  evidence: Acceptance Auditor (maybe-false). CAP-2 krever at fokus returnerer til «Ny økt»-knappen ved lukking. Dialogen åpnes via setState, ikke via `AlertDialogPrimitive.Trigger`. Om base-ui bruker `document.activeElement` ved åpningstidspunkt er udokumentert. Avklar ved å lese base-ui-kilde eller skrive en Playwright-test.
+
 ## Deferred from: code review of spec-1-7-samtale-ui (2026-11-24)
 
 - source_spec: `_bmad-output/specs/spec-1-7-samtale-ui/SPEC.md`
@@ -65,6 +74,18 @@
 ## Deferred from: code review of spec-1-4-api-kontrakt-zod-skjema-og-statusrute (2026-11-24)
 
 - Begge punktene er lukket av story 1.8 (se under).
+
+## Deferred from: code review of spec-story-1-9-erfaringskort (2026-11-25)
+
+- source_spec: `_bmad-output/specs/spec-story-1-9-erfaringskort/SPEC.md`
+  summary: Ingen automatiske tester for `RHRBrikke` og `Erfaringskort`. CAP-4 sine visuelle tilstander (tom/fylt/puls) og Popover-oppførselen verifiseres bare visuelt via `/utvikling/samtale`.
+  evidence: Verification Gap. Spec-suksesssignalet krever bare `fanget.test.ts`; komponenttesting med jsdom og Base UI-popover krever ikke-triviell oppsett.
+- source_spec: `_bmad-output/specs/spec-story-1-9-erfaringskort/SPEC.md`
+  summary: To `opprett`-endringer med samme `ny`-nøkkel i ett `brukEndringer`-kall vil sidesporet den første E-ID-en — `refKart.set(endring.ny, id)` overskriver og den første erfaringen blir hengende uten referanse i pass 2.
+  evidence: Blind Hunter + Edge Case Hunter. API-et (story 1.8) har ansvaret for å generere unike `ny`-nøkler; server-side-garantien er ikke på plass ennå.
+- source_spec: `_bmad-output/specs/spec-story-1-9-erfaringskort/SPEC.md`
+  summary: `brukEndringer` nullstiller ikke `bevistabell`, så tabellen kan bli foreldet hvis den er satt når erfaringstekst endres. Pre-eksisterende mønster (andre handlinger gjør heller ikke dette).
+  evidence: Edge Case Hunter. `BevistabellRad`-typen er ukjent uten story 1.11 som kontekst; den mulige konsekvensen verifiseres der.
 
 ## Lukket av story 1.4 (2026-11-24)
 
@@ -86,3 +107,72 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-8-samtalerute-som-stiller-og-mottar-oppfolgingssporsmal.md`
   summary: `Samtaleflate` har ingen komponenttester: send-vakten (`!harSporsmal || loggFull`), at utkastet bare tømmes når det fortsatt er teksten som ble sendt, «Prøv igjen» via toasten, at toasten fjernes når utkastet endres, og avbrudd ved unmount (forsinket én tick for StrictMode).
   evidence: Verification Gap og Blind Hunter i bmad-code-review. Ingen test importerer komponenten, og Vitest kjører uten DOM. `sendSamtale` er testet som ren funksjon. Dekkes når repoet får DOM-tester, eller ved å flytte reglene til rene hjelpere i `api.ts`.
+
+## Deferred from: code review of spec-1-10-terskelregler (2026-11-26)
+
+- source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
+  summary: `kanGaVidere()` er ≥ `MAAL_ERFARINGER` (3), men ARCHITECTURE-SPINE og EXPERIENCE.md krever «minst 1 fanget» for å gå videre fra Oppsummering. Velg før 1.11/1.12, for eksempel `kanTilbyOppsummering` (≥ 3) og `kanGaVidere` (≥ 1), og oppdater arkitekturen.
+  evidence: Implementert slik Victoria ba om. Funksjonen har ingen kallere ennå. Blind Hunter-funn 1 og 11.
+- source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
+  summary: Det faste overgangsspørsmålet kan gjentas tur etter tur når modellen holder seg på en lukket erfaring. Med maks nådd inviterer `MAKS_ERFARINGER_SPORSMAL` til mer om lukkede erfaringer. UX bør gi variasjon eller en egen tekst for maks + lukket.
+  evidence: Edge Case Hunter og Blind Hunter. Promptregelen gjør det sjeldnere, men ordlyden eies av UX.
+- source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
+  summary: `MIN_ANNONSE_TEGN` må også håndheves i `/api/krav` med `ugyldig_foresporsel`, ikke bare på «Finn krav»-knappen.
+  evidence: review-reconcile.md (arkitektur). Ruten kommer i Epic 2.
+- source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
+  summary: Demomanuset for samtalen (story 1.13) må holde seg innenfor `MAKS_OPPFOLGING_PER_ERFARING`, ellers byttes spørsmål nummer fire om samme erfaring stille med `OVERGANGSSPORSMAL`.
+  evidence: Demo går gjennom `begrensOppfolging` i `/api/samtale`.
+
+## Deferred from: code review of spec-1-11-fremdrift (2026-11-26)
+
+- source_spec: `_bmad-output/specs/spec-1-11-fremdrift/SPEC.md`
+  summary: «Ferdig» og «Gå videre til oppsummering» sender til `/oppsummering`, som gir 404 til story 1.12 lager siden. Merge 1.11 til main bare sammen med eller etter 1.12.
+  evidence: Edge Case Hunter, Blind Hunter og Verification Gap. Bestemt med vilje i specen (siden bygges i 1.12).
+- source_spec: `_bmad-output/specs/spec-1-11-fremdrift/SPEC.md`
+  summary: Skjermleseren får ikke vite at «Gå videre til oppsummering» har dukket opp, fordi statusregionen bare leser «3 av 3 erfaringer fanget». UX vurderer en tilleggstekst ved N ≥ 3.
+  evidence: Blind Hunter. AC er oppfylt. Tilleggsteksten er mikrotekst som UX eier.
+- source_spec: `_bmad-output/specs/spec-1-11-fremdrift/SPEC.md`
+  summary: UX-DR8 og EXPERIENCE.md sier at «Ferdig» er deaktivert til minst ett *oppfølgingsspørsmål* er stilt, men `kanTrykkeFerdig()` (1.10) er sann etter åpningsspørsmålet. Gruppen bestemmer ordlyden, eller endrer regelen i regler.ts.
+  evidence: Blind Hunter. Story 1.10 AC og Victorias AC for 1.11 sier «minst ett spørsmål».
+
+## Deferred from: code review of spec-1-12-oppsummering (2026-11-26)
+
+- source_spec: `_bmad-output/specs/spec-1-12-oppsummering/SPEC.md`
+  summary: Det er ingen DOM-tester av at blur sender `leggTilRettelse` med riktig `erfaringId`, `felt` og trimmet tekst, eller av at sletting flytter fokus til overskriften.
+  evidence: Verification Gap. Krever jsdom eller testing-library. Tastelogikken (`tastValg`) og `rettetTekst` er testet som rene funksjoner, og atferden er sjekket i Chrome.
+- source_spec: `_bmad-output/specs/spec-1-12-oppsummering/SPEC.md`
+  summary: «Gå videre» på Oppsummering sender til `/annonse`, som gir 404 til story 2.1. Merge 1.12 til main sammen med eller før 2.1.
+  evidence: Edge Case Hunter og Blind Hunter. Bestemt med vilje i specen.
+- source_spec: `_bmad-output/specs/spec-1-12-oppsummering/SPEC.md`
+  summary: Retting og sletting av erfaringer nullstiller krav og bevistabell (AD-14) uten advarsel. Når Epic 2 finnes, bør UX vurdere en advarsel eller angre på Oppsummering.
+  evidence: Blind Hunter. Krav og bevistabell finnes ikke ennå.
+- source_spec: `_bmad-output/specs/spec-1-12-oppsummering/SPEC.md`
+  summary: ARCHITECTURE-SPINE bør beskrive `kanGaTilKravuttrekk` (≥ 1 fanget, `src/kjerne/oppsummering.ts`) ved siden av `kanGaVidere` (≥ 3).
+  evidence: Blind Hunter. Delvis løst for punktet fra 1.10: sperren for kravuttrekk ved 0 fangede finnes nå. Punktet fra 1.11 om `/oppsummering` 404 er løst på denne branchen, men 1.11 må fortsatt merges sammen med 1.12.
+- source_spec: `_bmad-output/specs/spec-1-12-oppsummering/SPEC.md`
+  summary: Samtale-siden (`src/app/(flyt)/samtale/page.tsx`) har ingen egen `metadata.title` (WCAG 2.4.2). Oppsummering har fått «Oppsummering – Erfaringsgruven».
+  evidence: Blind Hunter. Fantes fra før 1.12.
+
+## Deferred from: code review of spec-1-6-startside (2026-11-26)
+
+- source_spec: `_bmad-output/specs/spec-1-6-startside/SPEC.md`
+  summary: Start tømmer en påbegynt økt uten bekreftelse når studenten går tilbake til Start og trykker «Start ny økt» eller «Prøv demomodus».
+  evidence: Blind Hunter. `starthandlinger` sender alltid `nyOkt`. EXPERIENCE.md krever bekreftelse i `Dialog` («Alt i denne økten forsvinner.») for «Ny økt»; story 1.14 bør bruke samme bekreftelse på Start når økten har innhold.
+- source_spec: `_bmad-output/specs/spec-1-6-startside/SPEC.md`
+  summary: DOM-test av `src/app/page.tsx`: klikk dispatcher `nyOkt` og `startOkt` i rekkefølge og kaller `router.push("/samtale")`.
+  evidence: Verification Gap. Krever jsdom (eller tilsvarende), som ikke er i prosjektet; samme åpne punkt som DOM-testen av `OktProvider` fra story 1.3. Startflate-hendelsene er dekket uten DOM.
+- source_spec: `_bmad-output/specs/spec-1-6-startside/SPEC.md`
+  summary: Når både nøkkel og demodata mangler, peker «Ingen API-nøkkel funnet. Se README, eller prøv demomodus.» på en deaktivert knapp.
+  evidence: Blind Hunter. Teksten er fast mikrotekst i EXPERIENCE.md, så UX avgjør om tilfellet trenger en egen tekst (f.eks. «Ingen API-nøkkel funnet. Se README.»).
+
+## Deferred from: code review of spec-2-3-kravliste (2026-11-27)
+
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: Krav-flaten viser «Leser annonsen …» for alltid når `krav` er `null` og annonsen er gyldig, også når ingen forespørsel pågår (før 2.2, feil, nytt forsøk med samme tekst, Frem i nettleseren). Story 2.2 må legge til forespørselsstatus eller feiltilstand i økten og en vei til nytt forsøk.
+  evidence: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. `settAnnonse` med samme tekst gir samme økt, så «Finn krav» uten endring starter ikke noe nytt.
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: `KravModellSvar` tillater krav med tom tekst, som vises som tomme listepunkter. 2.2 bør kreve ikke-tom tekst i skjemaet eller filtrere i ruten.
+  evidence: Edge Case Hunter.
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: EXPERIENCE.md sier at studenten «sendes tilbake til Annonse» ved tom kravliste og har ingen tekst for ikke-startet. Specen viser forklaring og «Tilbake», og bruker en foreløpig ikke-startet-tekst. UX oppdaterer EXPERIENCE.md eller endrer teksten.
+  evidence: Blind Hunter.
