@@ -82,6 +82,10 @@ context:
 
 ## Implementation Notes
 
+- Logikken i «Finn krav» ligger i `src/klient/annonse/kravuttrekk.ts` (`startKravuttrekk`), ikke direkte i `finnKrav()`, så den kan testes uten DOM (VG1). `Annonsesteg` kaller den før `router.push("/krav")`.
+- Ruten validerer modellsvaret mot `KravModellSvar`, rydder med `rensKrav` og validerer så mot `KravSvar` (EC4/BH1).
+- Eksempelet i `prompts/krav.md` er «Førerkort klasse B», og en test sikrer at ingen linje fra fasiten står i prompten.
+
 ## Spec Change Log
 
 ## Review Triage Log
@@ -108,6 +112,30 @@ Første gjennomgang (2026-11-29). VG = verification-gap, EC = edge-case-hunter, 
 | BH10 | Spec og sprint-status har ulik status; Implementation Notes tom | false | reject | bmad-build setter `review` i steg 5; resten er spec-redigering. |
 | BH11 | Code Map bruker linjenumre | low | reject | Rettelsen er å redigere specen. |
 | BH12 | epic-2-context sier at demoannonsen er låst, men ruten godtar alle annonser i demo | false | reject | 2.4 låser feltet i klienten (AC i epics.md); ruten skal ikke håndheve det. |
+
+### Review Findings
+
+Kodegjennomgang med bmad-code-review (2026-11-29), fire lag: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. 0 `decision-needed`, 2 `patch`, 1 `defer`, 14 avvist.
+
+- [x] [Review][Patch] Ingen regresjonstest for at prompten ikke lekker fasiten (BH7b kunne komme tilbake) [tests/server/prompt.test.ts]
+- [x] [Review][Patch] «tom kravliste» og «rydder listen» i rutetesten sjekket ikke `no-store` og status [tests/app/api/krav.test.ts:124]
+- [x] [Review][Defer] Koblingen i `Annonsesteg` (én linje) har ingen DOM-test [src/klient/annonse/annonsesteg.tsx:29] — deferred: krever jsdom, som prosjektet ikke har.
+
+**Rejected:**
+- `kravuttrekk.ts` er ikke i Code Map eller oppgavelisten (AA1/BH2) — low: rettelsen er å redigere specen; Implementation Notes beskriver det.
+- Spec og sprint-status har ulik status (AA3/BH1) — false: bmad-build setter `review`, og denne gjennomgangen avslutter med `done`.
+- Dobbelt modellkall ved «Tilbake» og nytt «Finn krav» mens kallet pågår (EC1/BH6) — low: samme vurdering som EC1 i første gjennomgang.
+- `lagKravForesporsel` kaster ved `modus: null`, uhåndtert avvisning fra `void startKravuttrekk` (EC2/BH4) — false: `Flytskall` viser ikke Annonse uten startet økt.
+- `AbortError` rapporteres som `nettverk` (EC3) — false: `Annonsesteg` sender ikke noe signal, så avbrudd kan ikke skje.
+- Manglende prompt gir 500 (EC4) — low: å feile høyt ved feilkonfigurasjon er riktig (som BH9 i 1.8).
+- `rensKrav` normaliserer ikke indre mellomrom, NFC eller punkttegn (EC5/BH8) — low: modellen gjengir ordrett, og normalisering kan endre ordlyden.
+- Prompten godtar flere overskrifter enn «Vi ser etter deg som har» (EC7) — false: frozen-blokken sier «eller tilsvarende kvalifikasjonsdel», godkjent av Rikke.
+- Feilresultatet kastes, og økten har ingen ventende eller feilet tilstand (BH5) — low: utenfor intent; 2.6 eier feilvisningen.
+- Prompten dekker ikke «Det er en fordel om», prosa eller underpunkter (BH7) — low: samme vurdering som BH6 i første gjennomgang.
+- Ingen rutetest for avbrudd under modellkallet (BH10b) — low: dekket i adapteret.
+- Ingen rutetest for negativ eller ikke-heltallig `versjon` (BH10c) — low: `versjon` testes i skjematestene.
+- «demo laster ingen prompt» bruker falsk modell (BH10d) — false: «demo: lagret kravsvar uten prompt» går gjennom ekte `DemoModell`.
+- Acceptance Auditor: ingen brudd på AC, Always/Never eller matrisen.
 
 ## Verification
 

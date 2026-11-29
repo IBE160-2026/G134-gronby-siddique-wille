@@ -125,12 +125,15 @@ describe("POST /api/krav", () => {
     svarer({ krav: [] });
     const svar = await rute.POST(post(foresporsel()));
     expect(svar.status).toBe(200);
+    expect(svar.headers.get("cache-control")).toBe("no-store");
     expect(await svar.json()).toEqual({ krav: [] });
   });
 
   it("rydder listen: trim, tomme og duplikater fjernes", async () => {
     svarer({ krav: [{ tekst: "  A " }, { tekst: "A" }, { tekst: "" }] });
     const svar = await rute.POST(post(foresporsel()));
+    expect(svar.status).toBe(200);
+    expect(svar.headers.get("cache-control")).toBe("no-store");
     expect(await svar.json()).toEqual({ krav: [{ tekst: "A" }] });
   });
 
