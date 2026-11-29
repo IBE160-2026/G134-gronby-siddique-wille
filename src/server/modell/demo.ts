@@ -3,6 +3,8 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { DemoManusSvar } from "@/kjerne/skjema";
+
 import { demoMappe } from "../status";
 import {
   MODELLSKJEMA,
@@ -21,7 +23,11 @@ import {
  * - `krav.json` og `bevis.json` er ett objekt hver.
  *
  * Mangler filen, er indeksen utenfor eller har svaret feil form, kastes
- * `ModellFeil("ugyldig_svar")`. Formatet kan endres i story 1.13.
+ * `ModellFeil("ugyldig_svar")`.
+ *
+ * `manus.json` (`{ svar: string[] }`) er studentsvarene klienten sender med
+ * «Neste» i demo; se `lesDemoManus`. Element `k` i `samtale.json` er svaret på
+ * `k` svar i loggen, og endringene bruker svar `S{k}` som kilde.
  */
 export class DemoModell implements Modell {
   private readonly mappe: string;
@@ -55,4 +61,14 @@ async function lesJson(fil: string): Promise<unknown> {
     // Filen mangler, kan ikke leses eller er ikke gyldig JSON.
     throw new ModellFeil("ugyldig_svar");
   }
+}
+
+/**
+ * Manuset for demomodus: studentsvarene som spilles av med «Neste» (AD-10).
+ * Mangler filen eller har den feil form, kastes `ModellFeil("ugyldig_svar")`.
+ */
+export async function lesDemoManus(mappe: string = demoMappe()): Promise<DemoManusSvar> {
+  const resultat = DemoManusSvar.safeParse(await lesJson(path.join(mappe, "manus.json")));
+  if (!resultat.success) throw new ModellFeil("ugyldig_svar");
+  return resultat.data;
 }
