@@ -60,3 +60,4 @@
 - [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Statusregionene på Krav og Bevistabell har tekst ved første rendering; vurder å fylle dem etter mount så skjermlesere kunngjør ventingen
 - [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — UX: foreløpig ordlyd «Bevistabellen er klar.» og teksten uten krav på Bevistabell; mockupens «N av M krav er dekket» er utelatt
 - [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Story 3.4/3.5/3.8 bygger på de merkede plassholderne i kravraddekket.tsx, kravradhull.tsx og venteteksten
+- [ ] 2026-11-29 [story-3-5-kravrad-hull](989-2026-11-29-17-07-26-story-3-5-kravrad-hull.md) — Sjekk hull-raden på Bevistabell i nettleser (sandtone, stiplet kant, forslag, smal skjerm)
