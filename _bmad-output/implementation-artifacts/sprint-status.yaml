@@ -41,24 +41,24 @@ development_status:
   1-3-øktreducer-context-og-versjonering: done
   1-4-api-kontrakt-zod-skjema-og-statusrute: done
   1-5-modelladapter-grensesnitt-og-konfigurasjon: done
-  1-6-startside-med-personvernstekst-og-øktstart: backlog
+  1-6-startside-med-personvernstekst-og-øktstart: done
   1-7-samtale-ui-chatboble-chatinput-og-skriveindikator: done
   1-8-samtalerute-som-stiller-og-mottar-oppfølgingsspørsmål: done
-  1-9-erfaringskort-r-h-r-brikker-og-fanget-logikk: backlog
-  1-10-terskelregler-for-oppfølgingsspørsmål: backlog
-  1-11-fremdriftsmåler-og-ferdig-knapp: backlog
-  1-12-oppsummeringsside-med-retting-av-erfaringer: backlog
+  1-9-erfaringskort-r-h-r-brikker-og-fanget-logikk: done
+  1-10-terskelregler-for-oppfølgingsspørsmål: done
+  1-11-fremdriftsmåler-og-ferdig-knapp: review
+  1-12-oppsummeringsside-med-retting-av-erfaringer: review
   1-13-demomodus-for-samtalen: backlog
-  1-14-beforeunload-varsel-og-ny-økt-med-bekreftelse: backlog
+  1-14-beforeunload-varsel-og-ny-økt-med-bekreftelse: done
   1-15-stegindikator-skall-og-tilgjengelighet-for-samtaleflaten: done
   1-16-merkevaretema-og-kontrastverifisering: done
   1-17-responsivt-oppsett-for-hovedflatene: backlog
   epic-1-retrospective: optional
 
   epic-2: backlog
-  2-1-annonsefelt-med-terskel-for-finn-krav: backlog
+  2-1-annonsefelt-med-terskel-for-finn-krav: review
   2-2-samtalerute-for-kravuttrekk: backlog
-  2-3-kravliste-side: backlog
+  2-3-kravliste-side: review
   2-4-demomodus-for-kravuttrekk: backlog
   2-5-kjernetester-for-kravuttrekk-mot-testsett-a: backlog
   2-6-feilhåndtering-ved-kravuttrekk: backlog
