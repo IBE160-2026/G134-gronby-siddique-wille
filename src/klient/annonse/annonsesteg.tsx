@@ -7,7 +7,7 @@ import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 
 import { Annonseflate } from "./annonseflate";
 import { hentKrav } from "./api";
-import { startKravuttrekk } from "./kravuttrekk";
+import { startKravuttrekk, valgtAnnonse } from "./kravuttrekk";
 
 /**
  * Kobler Annonse til økten (AD-4). Utkastet lever lokalt mens studenten
@@ -15,20 +15,30 @@ import { startKravuttrekk } from "./kravuttrekk";
  * lagres teksten i økten (`settAnnonse`), som tømmer krav og bevistabell når
  * annonsen er endret (AD-14). Kravkallet sendes av `startKravuttrekk`.
  * Kallet avbrytes ikke når Annonse forlates, så svaret når økten på `/krav`.
- * Feil vises av kravflaten (story 2.6).
+ * Feil vises av kravflaten (story 2.6). I demomodus er feltet låst til
+ * `demoAnnonse` (testannonse A, AD-11).
  */
-export function Annonsesteg() {
+export function Annonsesteg({ demoAnnonse }: { demoAnnonse: string }) {
   const okt = useOkt();
   const dispatch = useOktDispatch();
   const router = useRouter();
-  const [utkast, setUtkast] = useState(okt.annonse);
+  const [utkast, setUtkast] = useState(okt.modus === "demo" ? demoAnnonse : okt.annonse);
   const [sender, setSender] = useState(false);
 
   function finnKrav() {
     setSender(true);
-    void startKravuttrekk(okt, utkast, { dispatch, hentKrav: (f) => hentKrav(f) });
+    const tekst = valgtAnnonse(okt.modus, utkast, demoAnnonse);
+    void startKravuttrekk(okt, tekst, { dispatch, hentKrav: (f) => hentKrav(f) });
     router.push("/krav");
   }
 
-  return <Annonseflate verdi={utkast} onEndre={setUtkast} onFinnKrav={finnKrav} sender={sender} />;
+  return (
+    <Annonseflate
+      verdi={utkast}
+      onEndre={setUtkast}
+      onFinnKrav={finnKrav}
+      sender={sender}
+      last={okt.modus === "demo"}
+    />
+  );
 }

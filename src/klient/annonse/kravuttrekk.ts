@@ -1,4 +1,4 @@
-import type { Okt } from "@/kjerne/okt";
+import type { Modus, Okt } from "@/kjerne/okt";
 import type { KravForesporsel } from "@/kjerne/skjema";
 
 import { oktReducer, type Handling } from "@/klient/okt/reducer";
@@ -31,4 +31,12 @@ export async function startKravuttrekk(
   const foresporsel = lagKravForesporsel(neste);
   const resultat = await hentKrav(foresporsel);
   if (resultat.ok) dispatch({ type: "settKrav", versjon: foresporsel.versjon, krav: resultat.svar.krav });
+}
+
+/**
+ * Annonseteksten «Finn krav» sender. I demomodus er annonsen låst til
+ * testannonse A (AD-11), ellers er det studentens utkast.
+ */
+export function valgtAnnonse(modus: Modus | null, utkast: string, demoAnnonse: string): string {
+  return modus === "demo" ? demoAnnonse : utkast;
 }

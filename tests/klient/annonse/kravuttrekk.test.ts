@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { tomOkt, type Okt } from "@/kjerne/okt";
 import type { KravForesporsel } from "@/kjerne/skjema";
 import type { KravResultat } from "@/klient/annonse/api";
-import { startKravuttrekk } from "@/klient/annonse/kravuttrekk";
+import { startKravuttrekk, valgtAnnonse } from "@/klient/annonse/kravuttrekk";
 import { oktReducer, type Handling } from "@/klient/okt/reducer";
 
 const ANNONSE = "a".repeat(200);
@@ -82,5 +82,16 @@ describe("startKravuttrekk", () => {
       expect(okt.annonse).toBe(ANNONSE + "b");
       expect(okt.krav).toBeNull();
     });
+  });
+});
+
+describe("valgtAnnonse", () => {
+  it("demo: alltid testannonse A, uansett utkast", () => {
+    expect(valgtAnnonse("demo", "min egen tekst", "TESTANNONSE")).toBe("TESTANNONSE");
+  });
+
+  it("ekte og ingen modus: studentens utkast", () => {
+    expect(valgtAnnonse("ekte", "min egen tekst", "TESTANNONSE")).toBe("min egen tekst");
+    expect(valgtAnnonse(null, "min egen tekst", "TESTANNONSE")).toBe("min egen tekst");
   });
 });

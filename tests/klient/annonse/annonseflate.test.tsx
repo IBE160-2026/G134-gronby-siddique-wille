@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 
 import { MAKS_ANNONSE_TEGN, MIN_ANNONSE_TEGN } from "@/kjerne/regler";
 import { Annonseflate } from "@/klient/annonse/annonseflate";
-import { FINN_KRAV, FOR_LANG, PLASSHOLDER } from "@/klient/annonse/tekster";
+import { FINN_KRAV, FOR_LANG, LAST_I_DEMO, PLASSHOLDER } from "@/klient/annonse/tekster";
 
-function vis(verdi: string, sender = false): string {
+function vis(verdi: string, sender = false, last = false): string {
   return renderToString(
-    <Annonseflate verdi={verdi} onEndre={() => {}} onFinnKrav={() => {}} sender={sender} />,
+    <Annonseflate verdi={verdi} onEndre={() => {}} onFinnKrav={() => {}} sender={sender} last={last} />,
   );
 }
 
@@ -59,5 +59,16 @@ describe("Annonseflate", () => {
 
   it("viser hvor mange tegn som gjenstår mens feltet er for kort", () => {
     expect(vis("hei")).toContain(`Minst ${MIN_ANNONSE_TEGN} tegn`);
+  });
+
+  it("ikke låst: feltet er redigerbart", () => {
+    expect(vis("a".repeat(MIN_ANNONSE_TEGN))).not.toMatch(/<textarea\b[^>]*readonly/i);
+  });
+
+  it("demo: feltet er skrivebeskyttet, hjelpeteksten forklarer det og «Finn krav» er aktiv", () => {
+    const html = vis("a".repeat(MIN_ANNONSE_TEGN), false, true);
+    expect(html).toMatch(/<textarea\b[^>]*readonly/i);
+    expect(html).toContain(LAST_I_DEMO);
+    expect(erDeaktivert(knapp(html, FINN_KRAV))).toBe(false);
   });
 });
