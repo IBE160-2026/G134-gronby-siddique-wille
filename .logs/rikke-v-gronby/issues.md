@@ -2,7 +2,7 @@
 
 - [x] 2026-11-04 [testsett-a](999-2026-11-04-20-52-22-testsett-a.md) — Rett FR-nummer i PRD UJ-1: hull omtales som FR-8 og eksport som FR-9, men kravlisten har hull = FR-7 og eksport = FR-8 (løst 2026-11-04: Victoria rettet det i 1a185c2)
 - [x] 2026-11-04 [testsett-a](999-2026-11-04-20-52-22-testsett-a.md) — Gruppen må godkjenne fasiten i testsett A (to hull, grensetilfeller i `tillatt_i_tillegg`) (løst 2026-11-05: godkjent av Thea og Victoria på e-post 4. november)
-- [ ] 2026-11-04 [testsett-a](999-2026-11-04-20-52-22-testsett-a.md) — Skriv testkode for testsett A og bestem hvordan uttrukne krav matches mot fasiten (`nokkelord`)
+- [ ] 2026-11-04 [testsett-a](999-2026-11-04-20-52-22-testsett-a.md) — Skriv testkode for testsett A og bestem hvordan uttrukne krav matches mot fasiten (`nokkelord`) — krav-delen løst 2026-11-29 i story 2.5 (`tests/kjerne/fasit.ts`, e98cf64); bevis-delen gjenstår (Epic 3)
 - [x] 2026-11-04 [testsett-a](999-2026-11-04-20-52-22-testsett-a.md) — Oppdater testsett A etter ny FR-6: ordrett sitat skal være et krav i README og testkode, ikke en mulig utvidelse (løst 2026-11-23: README i testsett A oppdatert; testkoden følger README når tests/kjerne/ skrives)
 - [x] 2026-11-04 [arkitektur-spine](998-2026-11-04-21-55-59-arkitektur-spine.md) — Gruppen må godkjenne arkitektur-spinen (særlig at rettelser ikke kan siteres, og nullstilling etter avhengighet) (løst 2026-11-05: godkjent av Thea og Victoria på e-post 4. november)
 - [x] 2026-11-04 [arkitektur-spine](998-2026-11-04-21-55-59-arkitektur-spine.md) — Å-1: Sjekk om IBE160 krever en bestemt stack, før epics og stories. Next.js står, men punktet er åpent til kapittel 6 er sjekket (oppdatert 2026-11-05) (løst 2026-11-23: faglærer la inn docs/architecture/technology.md, som bruker Next.js 16, så valget står)
@@ -37,7 +37,11 @@
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — UX godkjenner ordlyden i `MAKS_ERFARINGER_SPORSMAL`
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — DOM-tester for `Samtaleflate` og `Flytskall` (står i deferred-work.md)
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Story 2.6: feiltoast med «Prøv igjen» når kravuttrekket feiler; i dag venter `/krav` uten beskjed
-- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Story 2.4: `fixtures/testsett-a/demo/krav.json` mangler, demo gir `ugyldig_svar`
+- [x] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Story 2.4: `fixtures/testsett-a/demo/krav.json` mangler, demo gir `ugyldig_svar` (løst 2026-11-29: story 2.4, ff16614)
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — DOM-test av `Annonsesteg` (står i deferred-work.md)
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Prøv `prompts/krav.md` mot testannonse A med ekte nøkkel, og vurder annonser med «Det er en fordel om», «Personlige egenskaper» eller prosa
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Merge 2.2 sammen med 2.3 (`story-2-3-kravliste`)
+- [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — Prøv demoflyten i nettleseren: låst annonsefelt og «Finn krav» i demomodus (bare enhets- og rutetester er kjørt)
+- [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — Lag `samtale.json` og `bevis.json` i `fixtures/testsett-a/demo/` (1.13, Epic 3)
+- [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — `eslint-grenser.test.ts` får tidsavbrudd (5 s) under belastning; vurder høyere `testTimeout`
+- [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — Merge med 2.3: `Annonsesteg` tar nå prop `demoAnnonse`, og `/annonse`-siden er endret
