@@ -4,7 +4,7 @@ import {
   bevistabelltilstand,
   flereBevisTekst,
   kravrader,
-  refleksjonsforslag,
+  forslagEllerStandard,
   type Kravrad,
 } from "@/kjerne/bevistabell";
 import { tomOkt, type Okt } from "@/kjerne/okt";
@@ -228,15 +228,15 @@ describe("kravrader", () => {
   });
 });
 
-describe("refleksjonsforslag for hull (AD-7, SM-6, story 3.5)", () => {
+describe("forslagEllerStandard for hull (AD-7, SM-6, story 3.5)", () => {
   it("beholder modellens forslag, trimmet og ellers uendret", () => {
-    expect(refleksjonsforslag("  Tenk på: regneark?\n")).toBe("Tenk på: regneark?");
-    expect(refleksjonsforslag("Har du brukt Excel?")).toBe("Har du brukt Excel?");
+    expect(forslagEllerStandard("  Tenk på: regneark?\n")).toBe("Tenk på: regneark?");
+    expect(forslagEllerStandard("Har du brukt Excel?")).toBe("Har du brukt Excel?");
   });
 
-  it("gir STANDARD_REFLEKSJON når forslaget mangler, er tomt eller bare mellomrom", () => {
-    for (const tekst of [undefined, "", "   ", "\n\t\u00a0"]) {
-      expect(refleksjonsforslag(tekst)).toBe(STANDARD_REFLEKSJON);
+  it("gir STANDARD_REFLEKSJON når forslaget mangler, er tomt, bare mellomrom eller usynlige tegn", () => {
+    for (const tekst of [undefined, "", "   ", "\n\t\u00a0", "\u200b", " \ufeff\u200d "]) {
+      expect(forslagEllerStandard(tekst)).toBe(STANDARD_REFLEKSJON);
     }
   });
 
@@ -284,9 +284,9 @@ describe("refleksjonsforslag for hull (AD-7, SM-6, story 3.5)", () => {
         ],
       }),
     );
-    for (const rad of rader) {
-      expect(rad.status === "hull" && rad.refleksjonsforslag.trim()).toBeTruthy();
-    }
+    const hull = rader.filter((r) => r.status === "hull");
+    expect(hull).toHaveLength(2);
+    for (const rad of hull) expect(rad.refleksjonsforslag.trim()).not.toBe("");
   });
 });
 

@@ -16,11 +16,11 @@ export function KravradHull({ rad }: { rad: Hull }) {
     <li className="flex flex-col gap-3 rounded-md border border-dashed border-gap-border bg-gap p-5 text-gap-foreground">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="font-semibold">{rad.kravtekst}</h2>
-        <span className="rounded-full border border-gap-border px-2.5 py-0.5 text-sm font-semibold">
+        <span className="rounded-full border border-gap-border px-2.5 py-0.5 text-sm font-semibold text-gap-foreground">
           {IKKE_DEKKET}
         </span>
       </div>
-      <p>{rad.refleksjonsforslag}</p>
+      <p className="break-words">{rad.refleksjonsforslag}</p>
     </li>
   );
 }

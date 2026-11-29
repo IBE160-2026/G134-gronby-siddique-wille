@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 00:00
-last_updated: 11-29-2026 16:55
+last_updated: 11-29-2026 17:06
 project: G134-gronby-siddique-wille
 project_key: NOKEY
 tracking_system: file-system
@@ -69,7 +69,7 @@ development_status:
   3-2-sitatverifisering-i-kjernen: review
   3-3-kravrad-dekket-med-bevissitat: review
   3-4-vis-i-samtalen: backlog
-  3-5-kravrad-hull-med-refleksjonsforslag: backlog
+  3-5-kravrad-hull-med-refleksjonsforslag: review
   3-6-demomodus-for-bevistabell-med-k5-fellen: backlog
   3-7-kjernetester-for-bevis-mot-testsett-a: backlog
   3-8-ventetilstand-og-ingen-krav-dekket: backlog

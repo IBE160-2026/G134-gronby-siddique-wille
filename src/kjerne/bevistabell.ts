@@ -53,14 +53,19 @@ export type Kravrad =
       refleksjonsforslag: string;
     };
 
+/** Usynlige tegn som `trim()` ikke fjerner (nullbredde-mellomrom, -skjøter og BOM). */
+const USYNLIGE = /[\u200B-\u200D\u2060\uFEFF]/g;
+
 /**
  * Forslaget for et hull (AD-7, SM-6): modellens tekst, trimmet, eller
- * `STANDARD_REFLEKSJON` når den mangler eller er tom. Et hull vises derfor
- * aldri uten forslag. Modellens tekst omskrives ikke.
+ * `STANDARD_REFLEKSJON` når den mangler, er tom eller bare har mellomrom og
+ * usynlige tegn. Et hull vises derfor aldri uten synlig forslag. Ruten
+ * (`byggBevistabell`) trimmer også, men reserven settes her, så den gjelder
+ * uansett hvor bevistabellen kommer fra. Modellens tekst omskrives ikke.
  */
-export function refleksjonsforslag(fraModellen: string | undefined): string {
+export function forslagEllerStandard(fraModellen: string | undefined): string {
   const trimmet = fraModellen?.trim() ?? "";
-  return trimmet === "" ? STANDARD_REFLEKSJON : trimmet;
+  return trimmet.replace(USYNLIGE, "").trim() === "" ? STANDARD_REFLEKSJON : trimmet;
 }
 
 /**
@@ -91,7 +96,7 @@ export function kravrader(okt: Bevisgrunnlag): Kravrad[] {
         status: "hull",
         kravId: krav.id,
         kravtekst: krav.tekst,
-        refleksjonsforslag: refleksjonsforslag(rad?.refleksjonsforslag),
+        refleksjonsforslag: forslagEllerStandard(rad?.refleksjonsforslag),
       };
     }
     return {

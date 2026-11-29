@@ -138,10 +138,13 @@ describe("Bevistabellflate – dekket rad (UX-DR11, UX-DR13)", () => {
 });
 
 describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
-  /** `<li …>` for raden med kravteksten, inkludert starttaggen. */
+  /**
+   * `<li …>` for raden med kravteksten som `h2`, inkludert starttaggen. Radene
+   * har ingen nestede lister, så første `</li>` avslutter raden.
+   */
   const radMed = (html: string, kravtekst: string) => {
     const treff = [...html.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)].find((t) =>
-      t[0].includes(kravtekst),
+      new RegExp(`<h2\\b[^>]*>${kravtekst}</h2>`).test(t[0]),
     );
     if (!treff) throw new Error(`Fant ikke raden «${kravtekst}»`);
     return treff[0];
@@ -150,7 +153,7 @@ describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
   it("har sandtone-flate, stiplet gap-border og gap-foreground", () => {
     okt = oktMedTabell();
     const k3 = radMed(vis(), "Erfaring med Excel");
-    const klasser = k3.match(/^<li class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+    const klasser = k3.match(/^<li\b[^>]*\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
     expect(klasser).toEqual(
       expect.arrayContaining([
         "bg-gap",
@@ -160,6 +163,27 @@ describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
       ]),
     );
     expect(klasser).not.toContain("bg-card");
+  });
+
+  it("merket «Ikke dekket ennå» har kant i gap-border og tekst i gap-foreground", () => {
+    okt = oktMedTabell();
+    const merke = radMed(vis(), "Erfaring med Excel").match(
+      /<span class="([^"]*)">Ikke dekket ennå<\/span>/,
+    );
+    const klasser = merke?.[1].split(/\s+/) ?? [];
+    expect(klasser).toEqual(
+      expect.arrayContaining(["border", "border-gap-border", "text-gap-foreground"]),
+    );
+    expect(klasser).not.toEqual(expect.arrayContaining(["bg-muted"]));
+    expect(klasser).not.toEqual(expect.arrayContaining(["text-muted-foreground"]));
+  });
+
+  it("krav uten rad i bevistabellen vises som hull med STANDARD_REFLEKSJON", () => {
+    const start = oktMedTabell();
+    okt = { ...start, bevistabell: start.bevistabell!.filter((r) => r.kravId !== "K3") };
+    const k3 = radMed(vis(), "Erfaring med Excel");
+    expect(tekst(k3)).toContain("Ikke dekket ennå");
+    expect(tekst(k3)).toContain(STANDARD_REFLEKSJON);
   });
 
   it("viser modellens refleksjonsforslag ordrett", () => {
@@ -181,8 +205,10 @@ describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
   it("er nøytral: ingen ikoner, varselfarger, destructive eller knapper", () => {
     okt = oktMedTabell();
     const k3 = radMed(vis(), "Erfaring med Excel");
-    expect(k3).not.toMatch(/<svg|<button|role="alert"/);
-    expect(k3).not.toMatch(/\b(?:bg|text|border)-(?:red|orange|amber)-|destructive|bg-covered/);
+    expect(k3).not.toMatch(/<svg|<img|<button|role="alert"|aria-live="assertive"|⚠/);
+    expect(k3).not.toMatch(
+      /\b(?:bg|text|border|ring|fill|stroke|outline)-(?:red|orange|amber|rose|yellow)-|\[#|destructive|warning|bg-covered/,
+    );
   });
 
   it("dekkede rader viser ikke refleksjonsforslag", () => {
