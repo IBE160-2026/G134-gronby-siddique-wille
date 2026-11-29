@@ -184,3 +184,12 @@
 - source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
   summary: EXPERIENCE.md sier at studenten «sendes tilbake til Annonse» ved tom kravliste og har ingen tekst for ikke-startet. Specen viser forklaring og «Tilbake», og bruker en foreløpig ikke-startet-tekst. UX oppdaterer EXPERIENCE.md eller endrer teksten.
   evidence: Blind Hunter.
+
+## Deferred from: code review of spec-3-3-kravrad-dekket (2026-11-29)
+
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Effekten på Bevistabell (kall ved venter, feiltoast og «Prøv igjen») har ingen automatisk test, fordi `renderToString` ikke kjører effekter og Vitest kjører i `node`. Samme gap som Samtaleflate. Krever et DOM-testmiljø.
+  evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Statusregionene på Krav og Bevistabell har tekst allerede ved første rendering, så noen skjermlesere kunngjør ikke «Leser annonsen …» / «Kobler krav …». Bør løses samlet, f.eks. ved å fylle regionen etter mount.
+  evidence: Blind Hunter.

@@ -8,7 +8,9 @@ import type { Handling } from "@/klient/okt/reducer";
  * `versjon` følger med, så et svar som kommer etter en nullstilling, kan
  * forkastes av reduceren (AD-14).
  */
-export function lagBevisForesporsel(okt: Okt): BevisForesporsel {
+export function lagBevisForesporsel(
+  okt: Pick<Okt, "modus" | "versjon" | "krav" | "erfaringer" | "logg">,
+): BevisForesporsel {
   if (okt.modus === null) throw new Error("Økten er ikke startet.");
   if (okt.krav === null) throw new Error("Kravene er ikke trukket ut.");
   return {
@@ -66,8 +68,11 @@ export async function hentBevistabell(
 
 /**
  * Ett bevis-kall uten UI: sender forespørselen og dispatcher ved suksess
- * `settBevistabell` med versjonen som ble sendt. Avbrytes kallet, dispatches
- * ingenting og resultatet er `avbrutt`. Ved feil endres ingenting.
+ * `settBevistabell` med versjonen som ble sendt. `ok: true` betyr at svaret
+ * ble dispatchet, ikke at det ble lagret: reduceren forkaster det hvis
+ * versjonen er utdatert eller tabellen allerede finnes (AD-14). Avbrytes
+ * kallet, dispatches ingenting og resultatet er `avbrutt`, også når `fetch`
+ * avvises med `AbortError`. Ved feil endres ingenting.
  */
 export async function sendBevis(
   foresporsel: BevisForesporsel,

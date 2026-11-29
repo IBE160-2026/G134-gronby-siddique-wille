@@ -34,7 +34,8 @@ Studenten skal se hvilken erfaring som dekker hvert krav, med et ordrett sitat f
   - **success:**
     - Siden sender `POST /api/bevis` med `modus`, `versjon`, `krav`, `erfaringer` og `logg` fra økten.
     - Ved suksess dispatches `settBevistabell` med versjonen som ble sendt.
-    - Ved feil vises `toast.error` «Noe gikk galt. Prøv igjen.» med «Prøv igjen», og økten endres ikke.
+    - Ved feil vises `toast.error` «Noe gikk galt. Prøv igjen.» med «Prøv igjen», og økten endres ikke. Siden viser samme feiltekst i statusregionen og en «Prøv igjen»-knapp ved «Tilbake», så et nytt forsøk er mulig også når toasten er lukket.
+    - Kallet avbrytes og sendes ikke på nytt når andre deler av økten endres. Det sendes bare på nytt ved «Prøv igjen».
     - Tester med falsk `fetch` dekker suksess, feilkode, nettverksfeil, ukjent form og avbrutt kall.
 - **CAP-5** `settBevistabell` i reduceren
   - **intent:** Bare et ferskt svar lagres (AD-14).
@@ -60,7 +61,7 @@ Studenten skal se hvilken erfaring som dekker hvert krav, med et ordrett sitat f
   - `sendBevis` dispatcher.
   - Klienten prøver aldri på nytt selv (AD-15).
 - Ruten er `src/app/(flyt)/bevistabell/page.tsx` i `Flytskall`, med `metadata.title` «Bevistabell – Erfaringsgruven».
-- Siden har `h1` «Dette har du å vise til», én kolonne med `max-w-column-max` og 12px mellom radene.
+- Siden har `h1` «Dette har du å vise til» i alle tilstander, én kolonne med `max-w-column-max` og 12px mellom radene.
 - `Collapsible` legges til som shadcn-komponent i `src/components/ui/collapsible.tsx` på `@base-ui/react/collapsible`.
 - WCAG 2.2 AA:
   - Én `h1`, og radene ligger i en liste.
@@ -95,3 +96,4 @@ Studenten skal se hvilken erfaring som dekker hvert krav, med et ordrett sitat f
 - «Fra:» viser de unike erfaringstitlene i bevisenes rekkefølge. Hvert utfoldet bevis viser sitt eget «Fra:»-navn.
 - UX-DR11 nevner «Vis i samtalen» i raden, men lenken hører til 3.4 (UX-DR14) og regnes ikke som et avvik i 3.3.
 - «Tilbake» går til `/krav`. «Eksporter» kommer i Epic 4.
+- Statusregionen kunngjør «Bevistabellen er klar.» (sr-only) når tabellen er bygget. Teksten er ikke fra EXPERIENCE.md, og UX kan endre den.

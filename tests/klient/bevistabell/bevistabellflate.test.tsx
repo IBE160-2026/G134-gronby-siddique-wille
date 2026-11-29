@@ -21,8 +21,10 @@ const S1 = "Vi var to på kassa i julehandelen, og jeg tok køen mens kollegaen 
 const S2 = "Jeg fordelte oppgavene i gruppa og satte opp ukentlige møter.";
 const S3 = "På lageret lærte jeg opp to nye vikarer.";
 
+/** Posisjonene til `del` i `tekst`. Kaster ved skrivefeil, så en rad ikke blir hull i stillhet. */
 const pos = (tekst: string, del: string) => {
   const start = tekst.indexOf(del);
+  if (start === -1) throw new Error(`«${del}» finnes ikke i teksten`);
   return { start, slutt: start + del.length };
 };
 
@@ -151,6 +153,7 @@ describe("Bevistabellflate – andre tilstander", () => {
     for (const krav of [null, []]) {
       okt = { ...oktMedTabell(), krav, bevistabell: null };
       const html = vis();
+      expect(html).toContain("Dette har du å vise til");
       expect(html).toContain(INGEN_KRAV_A_KOBLE);
       expect(html).not.toContain("<ul");
       const knapper = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)];

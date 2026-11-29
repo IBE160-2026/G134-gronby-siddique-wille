@@ -155,4 +155,27 @@ describe("sendBevis", () => {
     ).toEqual({ ok: false, kode: "avbrutt" });
     expect(dispatch).not.toHaveBeenCalled();
   });
+
+  it("avbrutt kall der fetch avvises med AbortError, gir avbrutt, ikke nettverk", async () => {
+    const dispatch = vi.fn();
+    const kontroller = new AbortController();
+    const fetch = falskFetch(() => {
+      kontroller.abort();
+      throw new DOMException("Avbrutt", "AbortError");
+    });
+    expect(
+      await sendBevis(lagBevisForesporsel(okt()), dispatch, { fetch, signal: kontroller.signal }),
+    ).toEqual({ ok: false, kode: "avbrutt" });
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it("ok betyr dispatchet: et dobbelt svar gir ok, men endrer ikke tabellen", async () => {
+    const { tilstand, dispatch } = butikk(okt());
+    const foresporsel = lagBevisForesporsel(tilstand.okt);
+    await sendBevis(foresporsel, dispatch, { fetch: falskFetch(() => Response.json(gyldig)) });
+    const forste = tilstand.okt;
+    const fetch = falskFetch(() => Response.json({ bevistabell: [] }));
+    expect(await sendBevis(foresporsel, dispatch, { fetch })).toEqual({ ok: true });
+    expect(tilstand.okt).toBe(forste);
+  });
 });

@@ -100,7 +100,7 @@ export const IKKE_DEKKET = "Ikke dekket ennå";
  * foreløpig ordlyd fra story 3.3 som UX kan endre.
  */
 export const INGEN_KRAV_A_KOBLE =
-  "Vi har ingen krav å koble ennå. Gå tilbake til Krav og bygg bevistabellen derfra.";
+  "Vi har ingen krav å koble til erfaringene dine ennå. Gå tilbake til Krav.";
 
 /** «+N bevis til» for bevisene etter det første (UX-DR11). */
 export function flereBevisTekst(antallTil: number): string {

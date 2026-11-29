@@ -10,6 +10,7 @@ import {
   KOBLER_KRAV,
   bevistabelltilstand,
   kravrader,
+  type Bevistabelltilstand,
 } from "@/kjerne/bevistabell";
 import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import type { Steg } from "@/klient/skall/steg";
@@ -22,6 +23,13 @@ const KRAV: Steg = "krav";
 
 /** Én feiltoast om gangen; et nytt forsøk fjerner den forrige. */
 const FEIL_TOAST = "bevis-feil";
+const FEILTEKST = "Noe gikk galt. Prøv igjen.";
+
+/** Statusregionen: venting, feil mens den venter, og resultatet. */
+function statustekst(tilstand: Bevistabelltilstand, feilet: boolean): string {
+  if (tilstand === "venter") return feilet ? FEILTEKST : KOBLER_KRAV;
+  return tilstand === "tabell" ? "Bevistabellen er klar." : "";
+}
 
 /**
  * Bevistabell (FR-5, FR-6, UX-DR11, UX-DR13): krav for krav, dekket med
@@ -35,28 +43,42 @@ export function Bevistabellflate() {
   const router = useRouter();
   const tilstand = bevistabelltilstand(okt);
   const [forsok, setForsok] = useState(0);
+  const [feilet, setFeilet] = useState(false);
+  const { modus, versjon, krav, erfaringer, logg } = okt;
 
-  // Kjøres på nytt bare når økten endres eller studenten trykker «Prøv igjen».
-  // På denne flaten endres økten bare av svaret selv, så en feil gir ingen
-  // løkke. StrictMode avbryter det første kallet, og bare det andre teller.
+  // Avhenger bare av det forespørselen bygger på, så andre endringer i økten
+  // (f.eks. «Vis i samtalen» i 3.4) ikke avbryter og sender kallet på nytt.
+  // «Prøv igjen» øker `forsok`. StrictMode avbryter det første kallet, og
+  // bare det andre teller.
   useEffect(() => {
-    if (tilstand !== "venter" || okt.modus === null) return;
+    if (tilstand !== "venter" || modus === null || krav === null) return;
     const kontroller = new AbortController();
-    void sendBevis(lagBevisForesporsel(okt), dispatch, { signal: kontroller.signal }).then(
-      (resultat) => {
-        if (resultat.ok || resultat.kode === "avbrutt") return;
-        toast.error("Noe gikk galt. Prøv igjen.", {
-          id: FEIL_TOAST,
-          duration: Infinity,
-          action: { label: "Prøv igjen", onClick: () => setForsok((n) => n + 1) },
-        });
-      },
-    );
+    const foresporsel = lagBevisForesporsel({ modus, versjon, krav, erfaringer, logg });
+    void sendBevis(foresporsel, dispatch, { signal: kontroller.signal }).then((resultat) => {
+      if (resultat.ok || resultat.kode === "avbrutt") return;
+      setFeilet(true);
+      toast.error(FEILTEKST, {
+        id: FEIL_TOAST,
+        duration: Infinity,
+        action: {
+          label: "Prøv igjen",
+          onClick: () => {
+            setFeilet(false);
+            setForsok((n) => n + 1);
+          },
+        },
+      });
+    });
     return () => {
       kontroller.abort();
       toast.dismiss(FEIL_TOAST);
     };
-  }, [tilstand, okt, dispatch, forsok]);
+  }, [tilstand, modus, versjon, krav, erfaringer, logg, dispatch, forsok]);
+
+  function proevIgjen() {
+    setFeilet(false);
+    setForsok((n) => n + 1);
+  }
 
   const rader = kravrader(okt);
   const harTabell = tilstand === "tabell";
@@ -66,18 +88,16 @@ export function Bevistabellflate() {
       <div className="mx-auto flex w-full max-w-column-max flex-col gap-section-gap px-6 py-10">
         <div className="flex flex-col gap-2">
           {/* Story 3.8: egen overskrift når alle krav er hull. */}
-          <h1 className="type-display-sm">
-            {harTabell ? "Dette har du å vise til" : "Bevistabell"}
-          </h1>
+          <h1 className="type-display-sm">Dette har du å vise til</h1>
           {harTabell && (
             <p className="text-muted-foreground">Sitatene er dine egne ord fra samtalen.</p>
           )}
         </div>
 
-        {/* Alltid i DOM-en, så både ventingen og resultatet kunngjøres.
+        {/* Alltid i DOM-en, så venting, feil og resultat kunngjøres.
             PLASSHOLDER til story 3.8: Skeleton-rader under teksten. */}
         <p role="status" className={tilstand === "venter" ? "text-muted-foreground" : "sr-only"}>
-          {tilstand === "venter" ? KOBLER_KRAV : harTabell ? "Bevistabellen er klar." : ""}
+          {statustekst(tilstand, feilet)}
         </p>
 
         {harTabell && (
@@ -107,6 +127,11 @@ export function Bevistabellflate() {
           >
             Tilbake
           </Button>
+          {tilstand === "venter" && feilet && (
+            <Button size="lg" onClick={proevIgjen}>
+              Prøv igjen
+            </Button>
+          )}
         </div>
       </div>
     </div>

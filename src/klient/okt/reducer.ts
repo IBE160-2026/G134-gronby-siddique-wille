@@ -3,11 +3,11 @@ import { nullstill, type NullstillArsak } from "@/kjerne/nullstill";
 import {
   nesteId,
   tomOkt,
+  type BevistabellRad,
   type Erfaring,
   type FeltNavn,
   type Krav,
   type Modus,
-  type BevistabellRad,
   type Okt,
 } from "@/kjerne/okt";
 import type { Endring, SamtaleSvar } from "@/kjerne/skjema";
@@ -120,7 +120,8 @@ export function oktReducer(okt: Okt, handling: Handling): Okt {
     case "leggTilRettelse": {
       const erfaring = okt.erfaringer.find((e) => e.id === handling.erfaringId);
       if (!erfaring) return okt;
-      const naa = handling.felt === "tittel" ? erfaring.tittel : erfaring[handling.felt].tekst;
+      const naa =
+        handling.felt === "tittel" ? erfaring.tittel : erfaring[handling.felt].tekst;
       // Rettelse bare når teksten faktisk endres (AD-5).
       if (naa === handling.tekst) return okt;
 
