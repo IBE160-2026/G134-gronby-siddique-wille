@@ -14,6 +14,12 @@ type ChatloggProps = {
   /** Sann mens et modellkall pågår: viser skriveindikatoren nederst. */
   venter: boolean;
   className?: string;
+  /**
+   * ID-en til svaret som skal markeres («Vis i samtalen», story 3.4). Når den
+   * er satt, rulles loggen til svaret i stedet for til bunnen, og den følger
+   * ikke lenger bunnen automatisk. Bare studentsvar markeres (AD-5).
+   */
+  markert?: string;
 };
 
 /**
@@ -30,9 +36,9 @@ type ChatloggProps = {
  * når studenten kommer tilbake til Samtale), kunngjøres ikke. Mount derfor
  * Chatlogg før åpningsspørsmålet kommer, så det leses opp.
  */
-export function Chatlogg({ meldinger, venter, className }: ChatloggProps) {
+export function Chatlogg({ meldinger, venter, className, markert }: ChatloggProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const stodNederst = useRef(true);
+  const stodNederst = useRef(markert === undefined);
   const kunngjoring = useKunngjoring(meldinger, venter);
 
   function oppdaterPosisjon() {
@@ -47,6 +53,12 @@ export function Chatlogg({ meldinger, venter, className }: ChatloggProps) {
       el.scrollTop = el.scrollHeight;
     }
   }, [meldinger, venter]);
+
+  // Med et markert svar: rull det til midten av loggen.
+  useLayoutEffect(() => {
+    if (markert === undefined) return;
+    document.getElementById(`logg-${markert}`)?.scrollIntoView({ block: "center" });
+  }, [markert]);
 
   // Loggen kan krympe uten scroll-hendelse (chatinput vokser, vinduet endres).
   // Hold den nederst da også, hvis studenten sto der.
@@ -75,7 +87,7 @@ export function Chatlogg({ meldinger, venter, className }: ChatloggProps) {
         )}
       >
         {meldinger.map((melding) => (
-          <Chatboble key={melding.id} melding={melding} />
+          <Chatboble key={melding.id} melding={melding} markert={melding.id === markert} />
         ))}
         {venter && <Skriveindikator />}
       </div>
