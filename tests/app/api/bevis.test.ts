@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { MAKS_TEKST_TEGN } from "@/kjerne/regler";
 import type { BevisForesporsel, Erfaring } from "@/kjerne/skjema";
 
 vi.mock("server-only", () => ({}));
@@ -161,7 +162,6 @@ describe("POST /api/bevis", () => {
     ["ikke ordrett sitat", { ...godtBevis, sitat: "kundene i en lang kø" }],
     ["ukjent erfaring", { ...godtBevis, erfaringId: "E9" }],
     ["svar utenfor erfaringens kilder", { ...godtBevis, svarId: "S5", sitat: "plan for gruppa" }],
-    ["spørsmål som svarId", { ...godtBevis, svarId: "A1", sitat: "Hva gjorde du" }],
   ])("%s forkastes, og kravet blir hull", async (_navn, bevis) => {
     svarer({ bevis: [bevis], refleksjonsforslag: [] });
     const svar = await rute.POST(post(foresporsel()));
@@ -169,6 +169,24 @@ describe("POST /api/bevis", () => {
     const kropp = await svar.json();
     expect(kropp.bevistabell[0]).toEqual({ kravId: "K1", bevis: [], refleksjonsforslag: "" });
     expect(JSON.stringify(kropp)).not.toContain(bevis.sitat);
+  });
+
+  it.each([
+    ["spørsmål", "A1", "Hva gjorde du"],
+    ["rettelse", "R1", "Hjalp kunder"],
+  ])("%s-ID som svarId forkastes; skjemaet tillater bare S-ID-er i kilder", async (_navn, id, sitat) => {
+    const logg = [
+      ...foresporsel().logg,
+      { type: "rettelse" as const, id: "R1", erfaringId: "E1", felt: "handling" as const, tekst: "Hjalp kunder i kø" },
+    ];
+    svarer({ bevis: [{ ...godtBevis, svarId: id, sitat }], refleksjonsforslag: [] });
+    const svar = await rute.POST(post(foresporsel({ logg })));
+    expect(svar.status).toBe(200);
+    expect((await svar.json()).bevistabell[0]).toEqual({ kravId: "K1", bevis: [], refleksjonsforslag: "" });
+
+    // En ID som ikke er S… kan ikke stå i kilder, så den stoppes alltid av kilder-sjekken.
+    const ugyldig = foresporsel({ erfaringer: [{ ...e1, rolle: { ...e1.rolle, kilder: [id] } }], logg });
+    await forventFeil(await rute.POST(post(ugyldig)), 400, "ugyldig_foresporsel");
   });
 
   it("ukjent krav ignoreres", async () => {
@@ -240,7 +258,7 @@ describe("POST /api/bevis", () => {
   it("tabellsjekken (BevisSvar): forslag over MAKS_TEKST_TEGN forkaster hele tabellen med ugyldig_svar", async () => {
     svarer({
       bevis: [godtBevis],
-      refleksjonsforslag: [{ kravId: "K1", tekst: "hemmelig".repeat(700) }],
+      refleksjonsforslag: [{ kravId: "K1", tekst: "hemmelig".repeat(Math.ceil((MAKS_TEKST_TEGN + 1) / 8)) }],
     });
     const svar = await rute.POST(post(foresporsel()));
     expect(svar.status).toBe(502);
@@ -258,7 +276,7 @@ describe("POST /api/bevis", () => {
     ["mangler krav", { ...foresporsel(), krav: undefined }],
     ["krav-ID uten prefiks", foresporsel({ krav: [{ id: "1", tekst: "x" }] })],
     ["erfarings-ID uten prefiks", foresporsel({ erfaringer: [{ ...e1, id: "X1" }] })],
-    ["svar over grensen", foresporsel({ logg: [{ type: "svar", id: "S1", tekst: "x".repeat(5001) }] })],
+    ["svar over grensen", foresporsel({ logg: [{ type: "svar", id: "S1", tekst: "x".repeat(MAKS_TEKST_TEGN + 1) }] })],
   ])("%s gir ugyldig_foresporsel, og modellen kalles ikke", async (_navn, body) => {
     const kall = svarer({ bevis: [], refleksjonsforslag: [] });
     await forventFeil(await rute.POST(post(body)), 400, "ugyldig_foresporsel");

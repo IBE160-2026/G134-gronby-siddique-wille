@@ -67,8 +67,8 @@ describe("byggBevistabell", () => {
     ["ikke ordrett sitat", forslag({ sitat: "kundene i en lang kø" })],
     ["ukjent eller slettet erfaring", forslag({ erfaringId: "E9" })],
     ["svar som finnes, men ikke er blant erfaringens kilder", forslag({ svarId: "S5", sitat: "plan for gruppa" })],
-    ["spørsmål som kilde", forslag({ svarId: "A1", sitat: "spørsmål" })],
-    ["rettelse som kilde", forslag({ svarId: "R1", sitat: "Hjalp kunder" })],
+    ["spørsmål-ID utenfor erfaringens kilder", forslag({ svarId: "A1", sitat: "spørsmål" })],
+    ["rettelse-ID utenfor erfaringens kilder", forslag({ svarId: "R1", sitat: "Hjalp kunder" })],
     ["felt.tekst som sitat", forslag({ sitat: "Hjalp kunder" })],
   ])("forkaster %s, og kravet blir hull", (_navn, f) => {
     const tabell = byggBevistabell(modell([f]), grunnlag());
@@ -119,6 +119,19 @@ describe("byggBevistabell", () => {
     );
     expect(tabell[0].bevis).toHaveLength(2);
     expect(tabell[1].bevis).toHaveLength(1);
+  });
+
+  it("beholder samme sitat fra to erfaringer som deler svaret, ett bevis per erfaring", () => {
+    const e2 = erfaring("E2", {
+      rolle: felt("", []),
+      handling: felt("Kø", ["S3"]),
+      resultat: felt("", []),
+    });
+    const tabell = byggBevistabell(
+      modell([forslag(), forslag({ erfaringId: "E2" })]),
+      grunnlag({ erfaringer: [e1, e2] }),
+    );
+    expect(tabell[0].bevis.map((b) => b.erfaringId)).toEqual(["E1", "E2"]);
   });
 
   it("refleksjonsforslag: første ikke-tomme, trimmede tekst, ellers tom streng", () => {

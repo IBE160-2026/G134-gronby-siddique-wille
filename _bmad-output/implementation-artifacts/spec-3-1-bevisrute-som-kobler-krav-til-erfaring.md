@@ -79,6 +79,31 @@ context:
 - Given fangede erfaringer og en kravliste, when `POST /api/bevis` kalles med `modus: "ekte"`, then ruten sender prompten fra `prompts/bevis.md`, `{ krav, erfaringer, logg }` og `request.signal` til modellen og returnerer en tabell validert mot `BevisSvar`.
 - Given et forslag med ukjent `erfaringId`, `svarId` utenfor erfaringens `kilder` eller et sitat som ikke er ordrett, when ruten behandler det, then beviset er ikke i svaret.
 
+### Review Findings
+
+Fra bmad-code-review (2026-11-29), Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor:
+
+- [x] [Review][Patch] Ingen test for like bevis fra to erfaringer som deler `svarId` (nøkkelen må inneholde `erfaringId`) [tests/kjerne/bevis.test.ts]
+- [x] [Review][Patch] Prompttesten låser ikke regelen om `tittelRettetAvStudent` eller «Hold forslaget kort» [tests/server/prompt.test.ts]
+- [x] [Review][Patch] «spørsmål/rettelse som kilde» (kjerne) og «spørsmål som svarId» (rute) avvises av `kilder`-sjekken, ikke av `verifiserSitat`; rettelse-ID mangler i rutetesten [tests/kjerne/bevis.test.ts:70, tests/app/api/bevis.test.ts:164]
+- [x] [Review][Patch] Testene antar `MAKS_TEKST_TEGN === 5000` med faste tall [tests/app/api/bevis.test.ts:243,261]
+- [x] [Review][Patch] Prompten sier ikke at deler av et svar som studenten senere har rettet eller trukket tilbake i en `rettelse`, ikke skal siteres (AD-8) [prompts/bevis.md]
+- [x] [Review][Defer] Ingen minstelengde eller ordgrense for godkjente sitater [src/kjerne/sitat.ts] — deferred: regelen i AD-6 er ren delstreng og eies av 3.2 (`sitat.ts` endres ikke her); vurderes mot evalueringstestene (3.7/5.3).
+- [x] [Review][Defer] Et hull kan ha tomt `refleksjonsforslag` til `STANDARD_REFLEKSJON` kommer [src/kjerne/bevis.ts] — deferred: bevisst grense mot story 3.5.
+
+**Rejected:**
+- `false` — `versjon` ekkoes ikke i svaret: AD-14 og `skjema.ts` sier at klienten sammenligner med versjonen den sendte, og svaret skal ikke ekko den.
+- `false` — slettede erfaringer sjekkes ikke på serveren: `slettErfaring` fjerner erfaringen fra `okt.erfaringer`, og `BevisForesporsel` har bare aktive erfaringer (skjemaet er låst for denne storyen).
+- `false` — et forslag over `MAKS_TEKST_TEGN` forkaster hele tabellen: dette er spesifisert i matrisen (502 `ugyldig_svar`).
+- `false` — demotestene deler tilstand: den eneste testen som trenger at `bevis.json` mangler, sletter filen selv.
+- `false` — 429 simuleres ikke: å gjøre 429 om til `modell_feil` er adapterens jobb og testes i `anthropic.test.ts`; ruten testes med `ModellFeil`.
+- `low` — like krav-, erfarings- eller svar-ID-er i forespørselen: reduceren tildeler unike ID-er (AD-5), og en vakt ville bare ta en klient med feil.
+- `low` — over `MAKS_LISTE` bevis for ett krav gir 502: krever over 50 ulike ordrette sitater for ett krav; specen velger 502 ved grensebrudd.
+- `low` — manglende `prompts/bevis.md` gir rå 500: prompten er versjonert, feilen inneholder bare navnet, og mønsteret er det samme som i `/api/samtale`.
+- `low` — testen «demo laster ingen prompt» fanger ikke en lesing som forkastes: ruten hopper over `lesPrompt` i demo, og regresjonen har ingen synlig virkning.
+- `low` — specen er `done` mens sprintstatus er `review`: dette er byggets vanlige overgang; sprintstatus settes til `done` etter denne gjennomgangen.
+- `low` — Verification godtar gamle `tsc`-feil fra `.next/`: løsningen er å endre specen; kontrollert at `tsc` ikke gir noen feil utenfor `.next/`.
+
 ## Implementation Notes
 
 - `byggBevistabell` ligger i `src/kjerne/bevis.ts`; ruten validerer `BevisModellSvar`, bygger tabellen og validerer så `BevisSvar` (samme form som 2.2).

@@ -53,6 +53,9 @@ describe("lesPrompt", () => {
     expect(tekst).toMatch(/Siter aldri fra `sporsmal`, `rettelse` eller `felt.tekst`/);
     expect(tekst).toMatch(/må være blant `kilder`/);
     expect(tekst).toMatch(/`rettetAvStudent`/);
+    expect(tekst).toMatch(/rettet `tittel` \(der `tittelRettetAvStudent` er `true`\)/);
+    expect(tekst).toMatch(/Siter ikke en del av et svar som studenten senere har rettet/);
+    expect(tekst).toMatch(/Hold forslaget kort/);
     expect(tekst).toMatch(/ett `refleksjonsforslag` for hvert krav/);
     expect(tekst).toMatch(/«du»/);
     expect(tekst).toMatch(/«Tenk på: …»/);
