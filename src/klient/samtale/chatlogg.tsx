@@ -44,7 +44,10 @@ export function Chatlogg({ meldinger, venter, className, markert }: ChatloggProp
   function oppdaterPosisjon() {
     const el = ref.current;
     if (!el) return;
-    stodNederst.current = el.scrollHeight - el.scrollTop - el.clientHeight <= NEDERST_TOLERANSE;
+    // Med et markert svar følger loggen aldri bunnen, selv om svaret står nederst.
+    stodNederst.current =
+      markert === undefined &&
+      el.scrollHeight - el.scrollTop - el.clientHeight <= NEDERST_TOLERANSE;
   }
 
   useLayoutEffect(() => {
@@ -57,7 +60,7 @@ export function Chatlogg({ meldinger, venter, className, markert }: ChatloggProp
   // Med et markert svar: rull det til midten av loggen.
   useLayoutEffect(() => {
     if (markert === undefined) return;
-    document.getElementById(`logg-${markert}`)?.scrollIntoView({ block: "center" });
+    ref.current?.querySelector(`#logg-${CSS.escape(markert)}`)?.scrollIntoView({ block: "center" });
   }, [markert]);
 
   // Loggen kan krympe uten scroll-hendelse (chatinput vokser, vinduet endres).

@@ -39,12 +39,17 @@ describe("Samtaleutdrag (FR-6, UX-DR14)", () => {
     expect(s2.attr).toMatch(/\btext-covered-foreground\b/);
     expect(s2.attr).toContain('tabindex="-1"');
     expect(s2.attr).toMatch(/\bfocus:ring-3\b/);
+    expect(s2.attr).toMatch(/\bfocus:ring-primary\b/);
     expect(s2.innhold).toContain(MARKERT_ETIKETT);
+    // Skilletegn for skjermleser mellom etiketten og svaret.
+    expect(s2.innhold).toMatch(/<span class="sr-only">: <\/span>/);
     expect(s2.innhold).toContain("Jeg tok køen i kassa.");
   });
 
   it("andre bobler er umarkerte og uten tabIndex", () => {
-    for (const b of bobler(vis("S2")).filter((b) => b.id !== "S2")) {
+    const andre = bobler(vis("S2")).filter((b) => b.id !== "S2");
+    expect(andre).toHaveLength(3);
+    for (const b of andre) {
       expect(b.attr).not.toMatch(/data-markert|tabindex|bg-covered/);
       expect(b.innhold).not.toContain(MARKERT_ETIKETT);
     }
@@ -52,7 +57,9 @@ describe("Samtaleutdrag (FR-6, UX-DR14)", () => {
 
   it("en ID som ikke er et svar, markerer ingenting (AD-5)", () => {
     for (const id of ["A1", "R1", "S9"]) {
-      expect(vis(id)).not.toMatch(/data-markert|bg-covered/);
+      const html = vis(id);
+      expect(bobler(html)).toHaveLength(4);
+      expect(html).not.toMatch(/data-markert|bg-covered/);
     }
   });
 

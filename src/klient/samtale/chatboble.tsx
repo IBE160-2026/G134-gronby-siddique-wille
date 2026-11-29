@@ -37,13 +37,17 @@ export function Chatboble({ melding, markert = false }: ChatbobleProps) {
         "type-chat-body max-w-[80%] rounded-lg px-4 py-3 break-words whitespace-pre-wrap",
         erAssistent
           ? "self-start border border-border bg-card text-card-foreground"
-          : erMarkert // Fokus flyttes hit med kode, så ringen vises på focus, ikke bare focus-visible.
-            ? "self-end bg-covered text-covered-foreground outline-none focus:ring-3 focus:ring-ring/50"
+          : // Fokus flyttes hit med kode, så ringen vises på focus. Ring i primary for 3:1 mot covered.
+            erMarkert
+            ? "self-end bg-covered text-covered-foreground outline-none focus:ring-3 focus:ring-primary"
             : "self-end bg-muted text-foreground",
       )}
     >
       {erMarkert ? (
-        <span className="mb-1 block text-sm font-semibold">{MARKERT_ETIKETT}</span>
+        <span className="mb-1 block text-sm font-semibold">
+          {MARKERT_ETIKETT}
+          <span className="sr-only">: </span>
+        </span>
       ) : (
         <span className="sr-only">{AVSENDER[melding.rolle]} </span>
       )}

@@ -40,17 +40,36 @@ export function VisISamtalen({ svarId, kravtekst }: Props) {
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-full gap-0 sm:max-w-md"
-        initialFocus={() => document.getElementById(`logg-${svarId}`)}
+        // Variantklassene (data-[side=right]:…) vinner over vanlige klasser,
+        // så bredden overstyres med samme variant.
+        className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+        // Fokus til det markerte svaret. Er ID-en ikke et svar (AD-5), brukes
+        // base-ui sin standard i stedet.
+        initialFocus={() =>
+          (erSvarILogg(logg, svarId) &&
+            document.querySelector<HTMLElement>(
+              `[data-slot="sheet-content"] #logg-${CSS.escape(svarId)}`,
+            )) ||
+          true
+        }
       >
         <SheetHeader className="pr-12">
-          <SheetTitle className="type-display-sm">{SHEET_TITTEL}</SheetTitle>
+          {/* `type-display-sm` på et indre element, fordi `text-base` i
+              SheetTitle kommer senere i CSS-en og ville vunnet. */}
+          <SheetTitle>
+            <span className="type-display-sm">{SHEET_TITTEL}</span>
+          </SheetTitle>
           <SheetDescription>{bevisFor(kravtekst)}</SheetDescription>
         </SheetHeader>
         <Samtaleutdrag logg={logg} svarId={svarId} />
       </SheetContent>
     </Sheet>
   );
+}
+
+/** Bare svar kan siteres og markeres (AD-5). */
+function erSvarILogg(logg: readonly LoggOppforing[], svarId: string): boolean {
+  return logg.some((o) => o.type === "svar" && o.id === svarId);
 }
 
 /**
@@ -66,8 +85,7 @@ export function Samtaleutdrag({
   svarId: string;
 }) {
   const meldinger = useMemo(() => tilMeldinger(logg), [logg]);
-  // Bare svar kan siteres og markeres (AD-5).
-  const erSvar = logg.some((o) => o.type === "svar" && o.id === svarId);
+  const erSvar = erSvarILogg(logg, svarId);
   return (
     <Chatlogg
       meldinger={meldinger}

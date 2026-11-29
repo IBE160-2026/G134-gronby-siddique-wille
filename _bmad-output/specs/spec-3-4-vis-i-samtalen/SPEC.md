@@ -39,7 +39,7 @@ Studenten skal kunne se hvert bevis der det sto i samtalen, så sporbarheten vis
 ## Constraints
 
 - `Sheet` legges til som shadcn-komponent i `src/components/ui/sheet.tsx`, bygget på `@base-ui/react/dialog` på samme måte som `collapsible.tsx` og `alert-dialog.tsx`. Lukkeknappen har sr-teksten «Lukk».
-- `Chatlogg` og `Chatboble` gjenbrukes. De får bare valgfrie tillegg (`markert` på begge), og når disse ikke er satt, oppfører de seg som før. Samtale-flaten endres ikke.
+- `Chatlogg` og `Chatboble` gjenbrukes. De får bare valgfrie tillegg, og når disse ikke er satt, oppfører de seg som før. `Chatlogg` får `markert` som svar-ID og følger da aldri bunnen. `Chatboble` får `markert` som boolsk verdi. Samtale-flaten endres ikke.
 - Bare svar kan markeres (AD-5). Markeringen krever `rolle: "student"` og at ID-en er lik `svarId`.
 - Ingen modal oppå modal: bare én `Sheet` er åpen om gangen, og ingen dialog åpnes fra innsiden av den.
 - Disse endres ikke:
@@ -76,6 +76,8 @@ Studenten skal kunne se hvert bevis der det sto i samtalen, så sporbarheten vis
 ## Assumptions
 
 - Hver «Vis i samtalen» er sin egen `Sheet` med egen trigger, så base-ui returnerer fokus til riktig lenke uten egen fokuslogikk.
+- `Sheet` er bredere enn shadcn-standarden (`sm:max-w-md` i stedet for `sm:max-w-sm`), så chatboblene får plass. Komponenten selv er uendret, og bredden settes der den brukes.
+- Fokusringen på det markerte svaret er i `primary`, så den har 3:1 mot `covered`.
 - Innholdet (`Samtaleutdrag`) er en egen komponent. Da kan det testes med `renderToString`, siden portalen ikke rendres på serveren.
 - Etiketten «Ditt svar, brukt som bevis» og tittelen «Fra samtalen» / «Bevis for: …» følger mockupen (tilstand B). Lenken er uten «→», slik EXPERIENCE.md og AC skriver den.
 - `Esc` og fokusretur testes ikke automatisk, fordi det krever DOM. Begge kommer fra base-ui Dialog og sjekkes manuelt.
