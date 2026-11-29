@@ -13,7 +13,8 @@ let annonse: string;
 beforeAll(async () => {
   rute = await import("@/app/api/krav/route");
   const { lesDemoAnnonse } = await import("@/server/demoannonse");
-  annonse = await lesDemoAnnonse();
+  // CRLF fra en Windows-utsjekk skal ikke felle den ordrette sjekken.
+  annonse = (await lesDemoAnnonse()).replace(/\r\n/g, "\n");
 });
 
 beforeEach(() => {

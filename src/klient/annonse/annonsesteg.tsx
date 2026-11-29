@@ -22,7 +22,7 @@ export function Annonsesteg({ demoAnnonse }: { demoAnnonse: string }) {
   const okt = useOkt();
   const dispatch = useOktDispatch();
   const router = useRouter();
-  const [utkast, setUtkast] = useState(okt.modus === "demo" ? demoAnnonse : okt.annonse);
+  const [utkast, setUtkast] = useState(okt.annonse);
   const [sender, setSender] = useState(false);
 
   function finnKrav() {
@@ -32,13 +32,15 @@ export function Annonsesteg({ demoAnnonse }: { demoAnnonse: string }) {
     router.push("/krav");
   }
 
+  const demo = okt.modus === "demo";
+
   return (
     <Annonseflate
-      verdi={utkast}
+      verdi={demo ? demoAnnonse : utkast}
       onEndre={setUtkast}
       onFinnKrav={finnKrav}
       sender={sender}
-      last={okt.modus === "demo"}
+      last={demo}
     />
   );
 }
