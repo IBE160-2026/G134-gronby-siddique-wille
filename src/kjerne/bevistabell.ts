@@ -9,6 +9,7 @@
  */
 
 import type { Okt } from "./okt";
+import { STANDARD_REFLEKSJON } from "./regler";
 import { hentSitat } from "./sitat";
 
 type Bevisgrunnlag = Pick<Okt, "krav" | "bevistabell" | "erfaringer" | "logg">;
@@ -44,7 +45,23 @@ export type Kravrad =
       /** Unike erfaringsnavn i bevisenes rekkefølge, til «Fra: …». */
       erfaringsnavn: string[];
     }
-  | { status: "hull"; kravId: string; kravtekst: string; refleksjonsforslag: string };
+  | {
+      status: "hull";
+      kravId: string;
+      kravtekst: string;
+      /** Aldri tom: `STANDARD_REFLEKSJON` når modellen ikke ga noe. */
+      refleksjonsforslag: string;
+    };
+
+/**
+ * Forslaget for et hull (AD-7, SM-6): modellens tekst, trimmet, eller
+ * `STANDARD_REFLEKSJON` når den mangler eller er tom. Et hull vises derfor
+ * aldri uten forslag. Modellens tekst omskrives ikke.
+ */
+export function refleksjonsforslag(fraModellen: string | undefined): string {
+  const trimmet = fraModellen?.trim() ?? "";
+  return trimmet === "" ? STANDARD_REFLEKSJON : trimmet;
+}
 
 /**
  * Én rad per krav i øktens rekkefølge. Et krav som mangler i bevistabellen,
@@ -74,8 +91,7 @@ export function kravrader(okt: Bevisgrunnlag): Kravrad[] {
         status: "hull",
         kravId: krav.id,
         kravtekst: krav.tekst,
-        // Story 3.5 setter inn STANDARD_REFLEKSJON når forslaget er tomt.
-        refleksjonsforslag: rad?.refleksjonsforslag ?? "",
+        refleksjonsforslag: refleksjonsforslag(rad?.refleksjonsforslag),
       };
     }
     return {

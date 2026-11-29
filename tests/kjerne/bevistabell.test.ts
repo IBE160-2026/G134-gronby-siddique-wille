@@ -4,9 +4,11 @@ import {
   bevistabelltilstand,
   flereBevisTekst,
   kravrader,
+  refleksjonsforslag,
   type Kravrad,
 } from "@/kjerne/bevistabell";
 import { tomOkt, type Okt } from "@/kjerne/okt";
+import { STANDARD_REFLEKSJON } from "@/kjerne/regler";
 
 import { erfaring, svar } from "./hjelpere";
 
@@ -223,6 +225,68 @@ describe("kravrader", () => {
       }),
     );
     expect(k1.status === "dekket" && k1.erfaringsnavn).toEqual(["Kassemedarbeider"]);
+  });
+});
+
+describe("refleksjonsforslag for hull (AD-7, SM-6, story 3.5)", () => {
+  it("beholder modellens forslag, trimmet og ellers uendret", () => {
+    expect(refleksjonsforslag("  Tenk på: regneark?\n")).toBe("Tenk på: regneark?");
+    expect(refleksjonsforslag("Har du brukt Excel?")).toBe("Har du brukt Excel?");
+  });
+
+  it("gir STANDARD_REFLEKSJON når forslaget mangler, er tomt eller bare mellomrom", () => {
+    for (const tekst of [undefined, "", "   ", "\n\t\u00a0"]) {
+      expect(refleksjonsforslag(tekst)).toBe(STANDARD_REFLEKSJON);
+    }
+  });
+
+  it("kravrader setter inn STANDARD_REFLEKSJON for tomt forslag og for krav uten rad", () => {
+    const rader = kravrader(
+      okt({ bevistabell: [{ kravId: "K1", bevis: [], refleksjonsforslag: " " }] }),
+    );
+    expect(rader).toEqual([
+      {
+        status: "hull",
+        kravId: "K1",
+        kravtekst: "Kundekontakt",
+        refleksjonsforslag: STANDARD_REFLEKSJON,
+      },
+      {
+        status: "hull",
+        kravId: "K2",
+        kravtekst: "Samarbeid",
+        refleksjonsforslag: STANDARD_REFLEKSJON,
+      },
+    ]);
+  });
+
+  it("et krav som blir hull etter sitatsjekken, får modellens forslag", () => {
+    const [k1] = kravrader(
+      okt({
+        bevistabell: [
+          {
+            kravId: "K1",
+            bevis: [{ erfaringId: "E1", svarId: "S9", start: 0, slutt: 3 }],
+            refleksjonsforslag: "Tenk på: kø i kassa?",
+          },
+        ],
+      }),
+    );
+    expect(k1).toMatchObject({ status: "hull", refleksjonsforslag: "Tenk på: kø i kassa?" });
+  });
+
+  it("ingen hull-rad har tomt forslag", () => {
+    const rader = kravrader(
+      okt({
+        bevistabell: [
+          { kravId: "K1", bevis: [], refleksjonsforslag: "" },
+          { kravId: "K2", bevis: [], refleksjonsforslag: "Tenk på: gruppearbeid?" },
+        ],
+      }),
+    );
+    for (const rad of rader) {
+      expect(rad.status === "hull" && rad.refleksjonsforslag.trim()).toBeTruthy();
+    }
   });
 });
 

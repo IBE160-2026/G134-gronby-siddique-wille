@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { INGEN_KRAV_A_KOBLE, KOBLER_KRAV } from "@/kjerne/bevistabell";
 import { tomOkt, type Okt } from "@/kjerne/okt";
+import { STANDARD_REFLEKSJON } from "@/kjerne/regler";
 import { Bevistabellflate } from "@/klient/bevistabell/bevistabellflate";
 import { oktReducer } from "@/klient/okt/reducer";
 
@@ -111,7 +112,7 @@ describe("Bevistabellflate – dekket rad (UX-DR11, UX-DR13)", () => {
     expect(knapp?.[0]).toContain('aria-expanded="false"');
   });
 
-  it("krav uten bevis vises som plassholder med «Ikke dekket ennå»", () => {
+  it("krav uten bevis vises med «Ikke dekket ennå» og uten sitat", () => {
     okt = oktMedTabell();
     const k3 = rader(vis())[2];
     expect(tekst(k3)).toContain("Ikke dekket ennå");
@@ -133,6 +134,66 @@ describe("Bevistabellflate – dekket rad (UX-DR11, UX-DR13)", () => {
     const html = vis();
     expect(html).not.toContain("<blockquote");
     expect(rader(html).every((r) => tekst(r).includes("Ikke dekket ennå"))).toBe(true);
+  });
+});
+
+describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
+  /** `<li …>` for raden med kravteksten, inkludert starttaggen. */
+  const radMed = (html: string, kravtekst: string) => {
+    const treff = [...html.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)].find((t) =>
+      t[0].includes(kravtekst),
+    );
+    if (!treff) throw new Error(`Fant ikke raden «${kravtekst}»`);
+    return treff[0];
+  };
+
+  it("har sandtone-flate, stiplet gap-border og gap-foreground", () => {
+    okt = oktMedTabell();
+    const k3 = radMed(vis(), "Erfaring med Excel");
+    const klasser = k3.match(/^<li class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+    expect(klasser).toEqual(
+      expect.arrayContaining([
+        "bg-gap",
+        "border-dashed",
+        "border-gap-border",
+        "text-gap-foreground",
+      ]),
+    );
+    expect(klasser).not.toContain("bg-card");
+  });
+
+  it("viser modellens refleksjonsforslag ordrett", () => {
+    okt = oktMedTabell();
+    expect(tekst(radMed(vis(), "Erfaring med Excel"))).toContain("Tenk på: regneark?");
+  });
+
+  it("viser STANDARD_REFLEKSJON når modellen ikke ga forslag", () => {
+    const start = oktMedTabell();
+    okt = {
+      ...start,
+      bevistabell: start.bevistabell!.map((r) =>
+        r.kravId === "K3" ? { ...r, refleksjonsforslag: "" } : r,
+      ),
+    };
+    expect(tekst(radMed(vis(), "Erfaring med Excel"))).toContain(STANDARD_REFLEKSJON);
+  });
+
+  it("er nøytral: ingen ikoner, varselfarger, destructive eller knapper", () => {
+    okt = oktMedTabell();
+    const k3 = radMed(vis(), "Erfaring med Excel");
+    expect(k3).not.toMatch(/<svg|<button|role="alert"/);
+    expect(k3).not.toMatch(/\b(?:bg|text|border)-(?:red|orange|amber)-|destructive|bg-covered/);
+  });
+
+  it("dekkede rader viser ikke refleksjonsforslag", () => {
+    const start = oktMedTabell();
+    okt = {
+      ...start,
+      bevistabell: start.bevistabell!.map((r) => ({ ...r, refleksjonsforslag: "Tenk på: X?" })),
+    };
+    const html = vis();
+    expect(tekst(radMed(html, "Kundekontakt under tidspress"))).not.toContain("Tenk på");
+    expect(tekst(radMed(html, "Samarbeid i team"))).not.toContain("Tenk på");
   });
 });
 
