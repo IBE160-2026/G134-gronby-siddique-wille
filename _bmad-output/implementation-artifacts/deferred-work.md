@@ -108,6 +108,14 @@
   summary: `Samtaleflate` har ingen komponenttester: send-vakten (`!harSporsmal || loggFull`), at utkastet bare tømmes når det fortsatt er teksten som ble sendt, «Prøv igjen» via toasten, at toasten fjernes når utkastet endres, og avbrudd ved unmount (forsinket én tick for StrictMode).
   evidence: Verification Gap og Blind Hunter i bmad-code-review. Ingen test importerer komponenten, og Vitest kjører uten DOM. `sendSamtale` er testet som ren funksjon. Dekkes når repoet får DOM-tester, eller ved å flytte reglene til rene hjelpere i `api.ts`.
 
+## Deferred from: code review of spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md`
+  summary: `verifiserSitat` godtar alle ikke-tomme delstrenger, også svært korte sitater og sitater som begynner eller slutter midt i et ord (for eksempel «nder i lang k»).
+  evidence: Blind Hunter i bmad-code-review for 3.1. AD-6 definerer regelen som ren delstreng, og `sitat.ts` eies av 3.2. Bare prompten («én eller to setninger») styrer lengden. Vurderes mot evalueringstestene (3.7/5.3), eventuelt med ordgrenser eller minstelengde i `sitat.ts`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md`
+  summary: `/api/bevis` gir `refleksjonsforslag: ""` for et hull når modellen ikke gir noe forslag, så et hull kan vises uten forslag til `STANDARD_REFLEKSJON` er på plass.
+  evidence: Bevisst grense i 3.1 (se Beslutninger i specen). Story 3.5 setter inn `STANDARD_REFLEKSJON` fra `kjerne/regler.ts` i `byggBevistabell`.
 ## Deferred from: code review of spec-1-10-terskelregler (2026-11-26)
 
 - source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
@@ -173,3 +181,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
   summary: Annonsen må låses til testannonse A i demomodus (siste AC i 1.13); hører hjemme i story 2.4 og er ikke gjort her.
   evidence: Annonsefeltet ble laget i 2.1, og ingen demoflyt for kravuttrekk finnes ennå.
+
+## Deferred from: code review of spec-2-3-kravliste (2026-11-27)
+
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: Krav-flaten viser «Leser annonsen …» for alltid når `krav` er `null` og annonsen er gyldig, også når ingen forespørsel pågår (før 2.2, feil, nytt forsøk med samme tekst, Frem i nettleseren). Story 2.2 må legge til forespørselsstatus eller feiltilstand i økten og en vei til nytt forsøk.
+  evidence: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. `settAnnonse` med samme tekst gir samme økt, så «Finn krav» uten endring starter ikke noe nytt.
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: `KravModellSvar` tillater krav med tom tekst, som vises som tomme listepunkter. 2.2 bør kreve ikke-tom tekst i skjemaet eller filtrere i ruten.
+  evidence: Edge Case Hunter.
+- source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
+  summary: EXPERIENCE.md sier at studenten «sendes tilbake til Annonse» ved tom kravliste og har ingen tekst for ikke-startet. Specen viser forklaring og «Tilbake», og bruker en foreløpig ikke-startet-tekst. UX oppdaterer EXPERIENCE.md eller endrer teksten.
+  evidence: Blind Hunter.

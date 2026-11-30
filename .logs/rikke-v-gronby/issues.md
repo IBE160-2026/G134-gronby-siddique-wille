@@ -40,3 +40,8 @@
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Lag `krav.json` og `bevis.json` i `fixtures/testsett-a/demo/` (falskt sitat på K5, AD-11) i Epic 2–3
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Lås annonsen til testannonse A i demomodus (siste AC i 1.13, hører til story 2.4)
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Fokus går tapt når «Neste» fjernes etter siste manussvar; løses i story 5.1 (deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Ved fletting med 2.2: `PromptNavn` i `src/server/prompt.ts` må bli `"samtale" | "krav" | "bevis"` (kjent konflikt)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Prøv `prompts/bevis.md` mot ekte modell og testsett A
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.5: `STANDARD_REFLEKSJON` i `byggBevistabell`, så et hull aldri får tomt `refleksjonsforslag`
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Vurder ordgrense eller minstelengde for sitater i `verifiserSitat` mot evalueringstestene (står i deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.3/3.8: klientkall til `/api/bevis` og reducer-handling for bevistabellen
