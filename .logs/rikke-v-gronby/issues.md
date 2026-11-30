@@ -45,3 +45,8 @@
 - [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — Lag `samtale.json` og `bevis.json` i `fixtures/testsett-a/demo/` (1.13, Epic 3)
 - [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — `eslint-grenser.test.ts` får tidsavbrudd (5 s) under belastning; vurder høyere `testTimeout`
 - [ ] 2026-11-29 [story-2-4-2-5-krav-demo-og-tester](991-2026-11-29-13-14-27-story-2-4-2-5-krav-demo-og-tester.md) — Merge med 2.3: `Annonsesteg` tar nå prop `demoAnnonse`, og `/annonse`-siden er endret
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Ved fletting med 2.2: `PromptNavn` i `src/server/prompt.ts` må bli `"samtale" | "krav" | "bevis"` (kjent konflikt)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Prøv `prompts/bevis.md` mot ekte modell og testsett A
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.5: `STANDARD_REFLEKSJON` i `byggBevistabell`, så et hull aldri får tomt `refleksjonsforslag`
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Vurder ordgrense eller minstelengde for sitater i `verifiserSitat` mot evalueringstestene (står i deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.3/3.8: klientkall til `/api/bevis` og reducer-handling for bevistabellen

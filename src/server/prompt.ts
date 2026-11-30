@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /** Promptene som finnes i `prompts/`. */
-export type PromptNavn = "samtale" | "krav";
+export type PromptNavn = "samtale" | "krav" | "bevis";
 
 /** Mappen med promptene. Regnes ut ved kall, som `demoMappe()` i `status.ts`. */
 export function promptMappe(): string {
