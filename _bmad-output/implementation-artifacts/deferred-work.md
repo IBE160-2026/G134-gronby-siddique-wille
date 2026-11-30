@@ -179,6 +179,15 @@
   summary: DOM-test av `Annonsesteg`: klikk på «Finn krav» kaller `startKravuttrekk` med gjeldende `okt`, utkastet og ekte `dispatch`, og går til `/krav`.
   evidence: Verification Gap. Krever jsdom (samme åpne punkt som 1.3 og 1.6). Logikken i `startKravuttrekk` er testet med falsk og ekte reducer; bare én linje kobling står igjen.
 
+## Deferred from: code review of spec-1-13-demomodus-for-samtalen (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Fokus går tapt til `<body>` når «Neste» fjernes etter siste manussvar. Flytt fokus til «Gå videre til oppsummering» eller «Ferdig» når «Neste» blir til «Gå videre» i story 5.1.
+  evidence: Edge Case Hunter. `manusFerdig` fjerner knappen mens den kan ha fokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Annonsen må låses til testannonse A i demomodus (siste AC i 1.13); hører hjemme i story 2.4 og er ikke gjort her.
+  evidence: Annonsefeltet ble laget i 2.1, og ingen demoflyt for kravuttrekk finnes ennå.
+
 ## Deferred from: code review of spec-2-3-kravliste (2026-11-27)
 
 - source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`

@@ -7,6 +7,7 @@ import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import { useBeforeUnload } from "@/klient/okt/usebeforeunload";
 
 import { Appskall } from "./appskall";
+import { Demobanner } from "./demobanner";
 import { NyOktDialog } from "./nyoktdialog";
 import { erSteg, stegFor, type Steg } from "./steg";
 
@@ -40,6 +41,7 @@ export function Flytskall({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex h-dvh flex-col">
+      {okt.modus === "demo" && <Demobanner />}
       <Appskall
         aktivt={aktivt}
         fullforte={stegFor(aktivt)}
