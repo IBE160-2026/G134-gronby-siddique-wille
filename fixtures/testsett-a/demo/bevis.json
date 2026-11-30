@@ -1,0 +1,20 @@
+{
+  "bevis": [
+    { "kravId": "K1", "erfaringId": "E1", "svarId": "S3", "sitat": "Jeg står i kassa, svarer på spørsmål om størrelser og bytter" },
+    { "kravId": "K1", "erfaringId": "E1", "svarId": "S4", "sitat": "det kom færre klager på køen etter at vi begynte å informere folk mens de ventet" },
+    { "kravId": "K2", "erfaringId": "E2", "svarId": "S5", "sitat": "i et prosjektfag i andre året var jeg på en måte leder for gruppa vår" },
+    { "kravId": "K2", "erfaringId": "E2", "svarId": "S6", "sitat": "Jeg lagde en plan med frister for hver del, fordelte oppgavene etter hva folk var gode på" },
+    { "kravId": "K2", "erfaringId": "E2", "svarId": "S7", "sitat": "Vi leverte en uke før fristen og fikk B" },
+    { "kravId": "K3", "erfaringId": "E3", "svarId": "S8", "sitat": "All undervisning var på engelsk, og jeg tok tre fag" },
+    { "kravId": "K3", "erfaringId": "E3", "svarId": "S9", "sitat": "skrev den skriftlige rapporten på engelsk" },
+    { "kravId": "K3", "erfaringId": "E3", "svarId": "S10", "sitat": "Jeg bestod alle tre fagene" },
+    { "kravId": "K5", "erfaringId": "E3", "svarId": "S8", "sitat": "Jeg jobbet en sommer som reiseleder for en turoperatør i Valencia" }
+  ],
+  "refleksjonsforslag": [
+    { "kravId": "K1", "tekst": "Tenk på: andre situasjoner der du har hjulpet kunder eller brukere under tidspress." },
+    { "kravId": "K2", "tekst": "Tenk på: flere tilfeller der du har tatt ansvar for å få en gruppe til å levere." },
+    { "kravId": "K3", "tekst": "Tenk på: andre steder du har brukt engelsk, for eksempel i jobb eller på nett." },
+    { "kravId": "K4", "tekst": "Tenk på: har du brukt regneark til noe, for eksempel budsjett, lister eller oppgaver på skolen, selv om du ikke kalte det Excel?" },
+    { "kravId": "K5", "tekst": "Tenk på: har du jobbet, vært frivillig eller hjulpet til hos noe som ligner på hotell, reisebyrå eller turoperatør, selv i liten skala?" }
+  ]
+}
