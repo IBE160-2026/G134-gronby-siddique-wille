@@ -41,3 +41,8 @@
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — DOM-test av `Annonsesteg` (står i deferred-work.md)
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Prøv `prompts/krav.md` mot testannonse A med ekte nøkkel, og vurder annonser med «Det er en fordel om», «Personlige egenskaper» eller prosa
 - [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Merge 2.2 sammen med 2.3 (`story-2-3-kravliste`)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Ved fletting med 2.2: `PromptNavn` i `src/server/prompt.ts` må bli `"samtale" | "krav" | "bevis"` (kjent konflikt)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Prøv `prompts/bevis.md` mot ekte modell og testsett A
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.5: `STANDARD_REFLEKSJON` i `byggBevistabell`, så et hull aldri får tomt `refleksjonsforslag`
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Vurder ordgrense eller minstelengde for sitater i `verifiserSitat` mot evalueringstestene (står i deferred-work.md)
+- [ ] 2026-11-29 [story-3-1-bevisrute](990-2026-11-29-14-01-56-story-3-1-bevisrute.md) — Story 3.3/3.8: klientkall til `/api/bevis` og reducer-handling for bevistabellen
