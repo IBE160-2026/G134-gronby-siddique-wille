@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-const { DemoModell } = await import("@/server/modell/demo");
+const { DemoModell, lesDemoManus } = await import("@/server/modell/demo");
 const { ModellFeil } = await import("@/server/modell/grensesnitt");
 
 let rot: string;
@@ -97,5 +97,25 @@ describe("DemoModell", () => {
     await skriv("krav.json", [{ krav: [] }]);
     const modell = new DemoModell({ mappe: demo });
     expect(await kode(modell.kall({ ...foresporsel(0), steg: "krav" }))).toBe("ugyldig_svar");
+  });
+});
+
+describe("lesDemoManus", () => {
+  it("leser manus.json", async () => {
+    await skriv("manus.json", { svar: ["a", "b"] });
+    expect(await lesDemoManus(demo)).toEqual({ svar: ["a", "b"] });
+  });
+
+  it.each([
+    ["ikke JSON", "{ikke json"],
+    ["feil form", { svar: "a" }],
+    ["en liste", ["a"]],
+  ])("manus.json %s gir ugyldig_svar", async (_navn, innhold) => {
+    await skriv("manus.json", innhold);
+    expect(await kode(lesDemoManus(demo))).toBe("ugyldig_svar");
+  });
+
+  it("fil mangler gir ugyldig_svar", async () => {
+    expect(await kode(lesDemoManus(demo))).toBe("ugyldig_svar");
   });
 });

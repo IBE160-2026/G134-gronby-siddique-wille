@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { Button } from "@/components/ui/button";
 import { erLoggFull, kanTrykkeFerdig } from "@/kjerne/regler";
 import type { SamtaleForesporsel } from "@/kjerne/skjema";
 import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
@@ -10,11 +11,13 @@ import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import { lagForesporsel, sendSamtale, tilMeldinger, type SendtSvar } from "./api";
 import { Chatinput } from "./chatinput";
 import { Chatlogg } from "./chatlogg";
+import { hentNesteDemosvar, nesteManussvar } from "./demo";
 import { Samtalehandlinger } from "./samtalehandlinger";
 import { Sidepanel } from "./sidepanel";
 
 /** Én feiltoast om gangen; et nytt forsøk fjerner den forrige. */
 const FEIL_TOAST = "samtale-feil";
+const FEIL_TEKST = "Noe gikk galt. Prøv igjen.";
 
 /**
  * Samtale-flaten (FR-1). Henter åpningsspørsmålet når loggen er tom, sender
@@ -29,6 +32,8 @@ export function Samtaleflate() {
   const dispatch = useOktDispatch();
   const [utkast, setUtkast] = useState("");
   const [venter, setVenter] = useState(false);
+  // Demo: manuset hentes ved første «Neste» og beholdes (AD-10).
+  const [manus, setManus] = useState<readonly string[] | null>(null);
   // Synkrone vakter: state oppdateres ikke før neste render.
   const pagaar = useRef(false);
   const apnet = useRef(false);
@@ -78,7 +83,7 @@ export function Samtaleflate() {
           if (svar) setUtkast((u) => (u.trim() === svar.tekst ? "" : u));
           return;
         }
-        toast.error("Noe gikk galt. Prøv igjen.", {
+        toast.error(FEIL_TEKST, {
           id: FEIL_TOAST,
           // Står til studenten velger: åpningsspørsmålet har ingen annen vei videre.
           duration: Infinity,
@@ -106,6 +111,49 @@ export function Samtaleflate() {
     kjor(foresporsel, svar);
   }
 
+  // Siste økt og siste `neste`, så «Prøv igjen» og kallet etter manushentingen
+  // aldri bruker en utdatert logg.
+  const oktRef = useRef(okt);
+  const nesteRef = useRef<() => Promise<void>>(async () => {});
+  useLayoutEffect(() => {
+    oktRef.current = okt;
+  });
+
+  /** Demo: sender neste manussvar. Manuset hentes ved første trykk; feil gir samme toast. */
+  async function neste() {
+    if (venter || !harSporsmal || loggFull || pagaar.current || borte.current) return;
+    pagaar.current = true;
+    toast.dismiss(FEIL_TOAST);
+    setVenter(true);
+    const k = new AbortController();
+    kontroller.current = k;
+    const resultat = await hentNesteDemosvar({ manus, logg: okt.logg, signal: k.signal });
+    kontroller.current = null;
+    pagaar.current = false;
+    setVenter(false);
+    if (borte.current) return;
+    if (!resultat.ok) {
+      toast.error(FEIL_TEKST, {
+        id: FEIL_TOAST,
+        duration: Infinity,
+        dismissible: false,
+        action: { label: "Prøv igjen", onClick: () => void nesteRef.current() },
+      });
+      return;
+    }
+    setManus(resultat.manus);
+    if (resultat.tekst === null) return;
+    // Svaret bygges av den siste økten, ikke av økten da knappen ble trykket.
+    const { foresporsel, svar } = lagForesporsel(oktRef.current, resultat.tekst);
+    kjor(foresporsel, svar);
+  }
+  useLayoutEffect(() => {
+    nesteRef.current = neste;
+  });
+
+  const demo = okt.modus === "demo";
+  const manusFerdig = manus !== null && nesteManussvar(manus, okt.logg) === null;
+
   return (
     // To kolonner: chatten til venstre, erfaringskortene til høyre (story 1.9).
     // Sidepanelet leser økten selv og oppdateres når `mottaSamtaleSvar` fletter
@@ -118,18 +166,30 @@ export function Samtaleflate() {
             Samtalen er så lang som den kan bli. Trykk «Ferdig» for å gå videre.
           </p>
         )}
-        <Chatinput
-          verdi={utkast}
-          onEndre={(verdi) => {
-            setUtkast(verdi);
-            // Endret utkast: «Prøv igjen» ville sendt den gamle teksten. Send
-            // sender det nye. (Før første spørsmål er feltet låst.)
-            toast.dismiss(FEIL_TOAST);
-          }}
-          onSend={send}
-          // Låst mens modellen svarer, før første spørsmål og når loggen er full.
-          venter={venter || !harSporsmal || loggFull}
-        />
+        {demo ? (
+          // Demo: «Neste» i stedet for å skrive. Skjules når manuset er spilt av;
+          // «Gå videre til oppsummering» og «Ferdig» tar over.
+          !manusFerdig && (
+            <div className="flex justify-end">
+              <Button size="lg" disabled={venter || !harSporsmal || loggFull} onClick={() => void neste()}>
+                Neste
+              </Button>
+            </div>
+          )
+        ) : (
+          <Chatinput
+            verdi={utkast}
+            onEndre={(verdi) => {
+              setUtkast(verdi);
+              // Endret utkast: «Prøv igjen» ville sendt den gamle teksten. Send
+              // sender det nye. (Før første spørsmål er feltet låst.)
+              toast.dismiss(FEIL_TOAST);
+            }}
+            onSend={send}
+            // Låst mens modellen svarer, før første spørsmål og når loggen er full.
+            venter={venter || !harSporsmal || loggFull}
+          />
+        )}
         <Samtalehandlinger venter={venter} />
       </div>
       <aside aria-label="Erfaringer" className="w-side-panel shrink-0 border-l border-border px-4">
