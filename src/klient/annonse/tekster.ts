@@ -12,3 +12,6 @@ export const FOR_LANG = `Annonsen er for lang. Maks ${MAKS_ANNONSE_TEGN} tegn.`;
 export function forKort(antall: number): string {
   return `Minst ${MIN_ANNONSE_TEGN} tegn trengs for å finne krav. Du har ${antall}.`;
 }
+
+/** Hjelpetekst i demomodus, der feltet er låst. */
+export const LAST_I_DEMO = "I demomodus er annonsen låst til testannonse A.";

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { annonsetilstand } from "@/kjerne/annonse";
 
-import { ETIKETT, FINN_KRAV, FOR_LANG, OVERSKRIFT, PLASSHOLDER, forKort } from "./tekster";
+import { ETIKETT, FINN_KRAV, FOR_LANG, LAST_I_DEMO, OVERSKRIFT, PLASSHOLDER, forKort } from "./tekster";
 
 type AnnonseflateProps = {
   /** Utkastet. Forelderen eier det. */
@@ -16,6 +16,8 @@ type AnnonseflateProps = {
   onFinnKrav: () => void;
   /** Sann etter et trykk, så et dobbeltklikk ikke sender to ganger. */
   sender?: boolean;
+  /** Demomodus: feltet er skrivebeskyttet og låst til testannonse A. */
+  last?: boolean;
 };
 
 /**
@@ -23,13 +25,14 @@ type AnnonseflateProps = {
  * aktiv fra `MIN_ANNONSE_TEGN` til `MAKS_ANNONSE_TEGN` tegn (AD-16). Ren
  * visning: forelderen eier teksten og gjør selve overgangen.
  */
-export function Annonseflate({ verdi, onEndre, onFinnKrav, sender = false }: AnnonseflateProps) {
+export function Annonseflate({ verdi, onEndre, onFinnKrav, sender = false, last = false }: AnnonseflateProps) {
   const hjelpId = useId();
   const tilstand = annonsetilstand(verdi);
   const kanSende = tilstand === "ok" && !sender;
 
-  const hjelp =
-    tilstand === "for-lang"
+  const hjelp = last
+    ? LAST_I_DEMO
+    : tilstand === "for-lang"
       ? FOR_LANG
       : tilstand === "for-kort" && verdi.trim().length > 0
         ? forKort(verdi.trim().length)
@@ -48,6 +51,7 @@ export function Annonseflate({ verdi, onEndre, onFinnKrav, sender = false }: Ann
         <Textarea
           value={verdi}
           onChange={(e) => onEndre(e.target.value)}
+          readOnly={last}
           aria-label={ETIKETT}
           aria-describedby={hjelp ? hjelpId : undefined}
           aria-invalid={tilstand === "for-lang" || undefined}
