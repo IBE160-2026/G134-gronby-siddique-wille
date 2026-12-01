@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import {
   INGEN_KRAV_A_KOBLE,
   KOBLER_KRAV,
+  bevisoverskrift,
   bevistabelltilstand,
+  ingenDekket,
   kravrader,
   type Bevistabelltilstand,
 } from "@/kjerne/bevistabell";
@@ -24,6 +26,8 @@ const KRAV: Steg = "krav";
 /** Én feiltoast om gangen; et nytt forsøk fjerner den forrige. */
 const FEIL_TOAST = "bevis-feil";
 const FEILTEKST = "Noe gikk galt. Prøv igjen.";
+
+const SKJELETTRADER = 3;
 
 /** Statusregionen: venting, feil mens den venter, og resultatet. */
 function statustekst(tilstand: Bevistabelltilstand, feilet: boolean): string {
@@ -82,23 +86,33 @@ export function Bevistabellflate() {
 
   const rader = kravrader(okt);
   const harTabell = tilstand === "tabell";
+  const ingenDekketTabell = harTabell && ingenDekket(rader);
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto flex w-full max-w-column-max flex-col gap-section-gap px-6 py-10">
         <div className="flex flex-col gap-2">
-          {/* Story 3.8: egen overskrift når alle krav er hull. */}
-          <h1 className="type-display-sm">Dette har du å vise til</h1>
-          {harTabell && (
+          <h1 className="type-display-sm">{bevisoverskrift(rader)}</h1>
+          {harTabell && !ingenDekketTabell && (
             <p className="text-muted-foreground">Sitatene er dine egne ord fra samtalen.</p>
           )}
         </div>
 
-        {/* Alltid i DOM-en, så venting, feil og resultat kunngjøres.
-            PLASSHOLDER til story 3.8: Skeleton-rader under teksten. */}
+        {/* Alltid i DOM-en, så venting, feil og resultat kunngjøres. */}
         <p role="status" className={tilstand === "venter" ? "text-muted-foreground" : "sr-only"}>
           {statustekst(tilstand, feilet)}
         </p>
+
+        {tilstand === "venter" && !feilet && (
+          <div
+            aria-hidden="true"
+            className="flex flex-col gap-3 rounded-md border border-border bg-card p-5"
+          >
+            {Array.from({ length: SKJELETTRADER }, (_, i) => (
+              <div key={i} className="h-5 rounded-sm bg-muted motion-safe:animate-pulse" />
+            ))}
+          </div>
+        )}
 
         {harTabell && (
           <ul className="flex flex-col gap-3">

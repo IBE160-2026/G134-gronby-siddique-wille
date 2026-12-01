@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  OVERSKRIFT_BEVIS,
+  OVERSKRIFT_INGEN_DEKKET,
+  bevisoverskrift,
   bevistabelltilstand,
   flereBevisTekst,
+  ingenDekket,
   kravrader,
   forslagEllerStandard,
   type Kravrad,
@@ -294,5 +298,39 @@ describe("flereBevisTekst", () => {
   it("gir «+N bevis til»", () => {
     expect(flereBevisTekst(1)).toBe("+1 bevis til");
     expect(flereBevisTekst(2)).toBe("+2 bevis til");
+  });
+});
+
+describe("ingenDekket og bevisoverskrift (story 3.8)", () => {
+  const hull = (kravId: string): Kravrad => ({
+    status: "hull",
+    kravId,
+    kravtekst: "Krav",
+    refleksjonsforslag: "Tenk på noe",
+  });
+  const dekket = (kravId: string): Kravrad => ({
+    status: "dekket",
+    kravId,
+    kravtekst: "Krav",
+    bevis: [{ erfaringId: "E1", erfaringsnavn: "Jobb", svarId: "S1", sitat: "ord" }],
+    erfaringsnavn: ["Jobb"],
+  });
+
+  it("alle krav er hull: spesialoverskriften, uten negativ tone", () => {
+    expect(ingenDekket([hull("K1"), hull("K2")])).toBe(true);
+    expect(bevisoverskrift([hull("K1")])).toBe(OVERSKRIFT_INGEN_DEKKET);
+    expect(OVERSKRIFT_INGEN_DEKKET).toBe(
+      "Ingen av kravene er dekket ennå. Her er noe å tenke på.",
+    );
+  });
+
+  it("minst ett dekket krav: vanlig overskrift", () => {
+    expect(ingenDekket([hull("K1"), dekket("K2")])).toBe(false);
+    expect(bevisoverskrift([dekket("K1"), hull("K2")])).toBe(OVERSKRIFT_BEVIS);
+  });
+
+  it("ingen rader (tabellen er ikke bygget, eller ingen krav): vanlig overskrift", () => {
+    expect(ingenDekket([])).toBe(false);
+    expect(bevisoverskrift([])).toBe(OVERSKRIFT_BEVIS);
   });
 });
