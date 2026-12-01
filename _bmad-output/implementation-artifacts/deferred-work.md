@@ -108,6 +108,14 @@
   summary: `Samtaleflate` har ingen komponenttester: send-vakten (`!harSporsmal || loggFull`), at utkastet bare tømmes når det fortsatt er teksten som ble sendt, «Prøv igjen» via toasten, at toasten fjernes når utkastet endres, og avbrudd ved unmount (forsinket én tick for StrictMode).
   evidence: Verification Gap og Blind Hunter i bmad-code-review. Ingen test importerer komponenten, og Vitest kjører uten DOM. `sendSamtale` er testet som ren funksjon. Dekkes når repoet får DOM-tester, eller ved å flytte reglene til rene hjelpere i `api.ts`.
 
+## Deferred from: code review of spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md`
+  summary: `verifiserSitat` godtar alle ikke-tomme delstrenger, også svært korte sitater og sitater som begynner eller slutter midt i et ord (for eksempel «nder i lang k»).
+  evidence: Blind Hunter i bmad-code-review for 3.1. AD-6 definerer regelen som ren delstreng, og `sitat.ts` eies av 3.2. Bare prompten («én eller to setninger») styrer lengden. Vurderes mot evalueringstestene (3.7/5.3), eventuelt med ordgrenser eller minstelengde i `sitat.ts`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-bevisrute-som-kobler-krav-til-erfaring.md`
+  summary: `/api/bevis` gir `refleksjonsforslag: ""` for et hull når modellen ikke gir noe forslag, så et hull kan vises uten forslag til `STANDARD_REFLEKSJON` er på plass.
+  evidence: Bevisst grense i 3.1 (se Beslutninger i specen). Story 3.5 setter inn `STANDARD_REFLEKSJON` fra `kjerne/regler.ts` i `byggBevistabell`.
 ## Deferred from: code review of spec-1-10-terskelregler (2026-11-26)
 
 - source_spec: `_bmad-output/specs/spec-1-10-terskelregler/SPEC.md`
@@ -176,3 +184,18 @@
 - source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
   summary: EXPERIENCE.md sier at studenten «sendes tilbake til Annonse» ved tom kravliste og har ingen tekst for ikke-startet. Specen viser forklaring og «Tilbake», og bruker en foreløpig ikke-startet-tekst. UX oppdaterer EXPERIENCE.md eller endrer teksten.
   evidence: Blind Hunter.
+
+## Deferred from: code review of spec-3-3-kravrad-dekket (2026-11-29)
+
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Effekten på Bevistabell (kall ved venter, feiltoast og «Prøv igjen») har ingen automatisk test, fordi `renderToString` ikke kjører effekter og Vitest kjører i `node`. Samme gap som Samtaleflate. Krever et DOM-testmiljø.
+  evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Statusregionene på Krav og Bevistabell har tekst allerede ved første rendering, så noen skjermlesere kunngjør ikke «Leser annonsen …» / «Kobler krav …». Bør løses samlet, f.eks. ved å fylle regionen etter mount.
+  evidence: Blind Hunter.
+
+## Deferred from: code review of spec-3-4-vis-i-samtalen (2026-11-29)
+
+- source_spec: `_bmad-output/specs/spec-3-4-vis-i-samtalen/SPEC.md`
+  summary: Rullingen i Chatlogg (bunnen på Samtale, og det markerte svaret uten bunnfølging i «Vis i samtalen») og fokus/Esc i Sheet har ingen automatisk test. Begge krever DOM-testmiljø og sjekkes manuelt til det finnes.
+  evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
