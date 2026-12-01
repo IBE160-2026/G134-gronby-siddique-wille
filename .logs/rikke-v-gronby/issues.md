@@ -58,3 +58,4 @@
 - [ ] 2026-11-30 [story-3-6-3-7-bevis-demo-og-tester](988-2026-11-30-15-35-21-story-3-6-3-7-bevis-demo-og-tester.md) — Story 3.5: `STANDARD_REFLEKSJON` i `byggBevistabell` (demosvaret har forslag for alle krav, så testene dekker ikke fallbacken)
 - [ ] 2026-11-30 [story-3-6-3-7-bevis-demo-og-tester](988-2026-11-30-15-35-21-story-3-6-3-7-bevis-demo-og-tester.md) — Story 3.2 står fortsatt som `review` i sprint-status; sett til done
 - [ ] 2026-11-30 [story-3-6-3-7-bevis-demo-og-tester](988-2026-11-30-15-35-21-story-3-6-3-7-bevis-demo-og-tester.md) — `eslint-grenser.test.ts` fikk tidsavbrudd igjen i full kjøring (grønn alene); se eksisterende punkt om `testTimeout`
+- [ ] 2026-12-01 [story-1-17-responsivt](987-2026-12-01-18-09-24-story-1-17-responsivt.md) — visuell sjekk i nettleser ved 375, 768 og 1024px (breakpointene er bare testet i markup, ikke CSS)
