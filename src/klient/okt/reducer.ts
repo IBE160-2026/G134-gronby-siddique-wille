@@ -3,6 +3,7 @@ import { nullstill, type NullstillArsak } from "@/kjerne/nullstill";
 import {
   nesteId,
   tomOkt,
+  type BevistabellRad,
   type Erfaring,
   type FeltNavn,
   type Krav,
@@ -42,6 +43,8 @@ export type Handling =
   | { type: "slettErfaring"; erfaringId: string }
   | { type: "settAnnonse"; tekst: string }
   | { type: "settKrav"; versjon: number; krav: Omit<Krav, "id">[] }
+  /** Svaret fra `/api/bevis` (story 3.3). Sitatene er allerede verifisert i ruten (AD-6). */
+  | { type: "settBevistabell"; versjon: number; bevistabell: BevistabellRad[] }
   | { type: "nullstill"; arsak: NullstillArsak }
   | { type: "nyOkt" };
 
@@ -199,6 +202,16 @@ export function oktReducer(okt: Okt, handling: Handling): Okt {
         return { ...k, id: neste.id };
       });
       return { ...okt, tellere, krav, bevistabell: null };
+    }
+
+    case "settBevistabell": {
+      if (handling.versjon !== okt.versjon) return okt;
+      // Uten krav finnes det ingenting å koble (krav settes i samme versjon).
+      if (okt.krav === null) return okt;
+      // Én gang per versjon, som settKrav: et dobbelt svar forkastes. En ny
+      // bevistabell krever nullstilling (AD-14), som setter den til null.
+      if (okt.bevistabell !== null) return okt;
+      return { ...okt, bevistabell: handling.bevistabell };
     }
 
     case "nullstill":

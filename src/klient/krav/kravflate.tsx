@@ -17,7 +17,7 @@ import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import type { Steg } from "@/klient/skall/steg";
 
 const ANNONSE: Steg = "annonse";
-/** Bevistabell-siden kommer i Epic 3; til da gir `/bevistabell` 404. */
+/** Bevistabell-siden (story 3.3) bygger tabellen når den åpnes. */
 const BEVISTABELL: Steg = "bevistabell";
 
 const SKJELETTRADER = 4;

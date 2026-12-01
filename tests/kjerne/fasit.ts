@@ -7,6 +7,12 @@ export type FasitKrav = {
   krav: string;
   nokkelord: string[];
   status: "dekket" | "hull";
+  /** Svar-ID-er som er gode bevis. Minst én må brukes for et dekket krav. */
+  bevis: string[];
+  /** Grensetilfeller som kan stå i tillegg, men ikke alene. */
+  tillatt_i_tillegg: string[];
+  /** Svar-ID-er som ligner, men ikke dokumenterer kravet (SM-C1). */
+  forbudte_bevis: string[];
 };
 
 export type Fasit = { antall_krav: number; krav: FasitKrav[]; ikke_krav: string[] };
@@ -25,6 +31,19 @@ export function lesFasit(): Fasit {
     // Et tomt nøkkelord eller en tom liste ville matchet alt.
     if (k.nokkelord.length === 0 || k.nokkelord.some((o) => normalisert(o) === "")) {
       throw new Error(`Ugyldig fasit: ${k.id} mangler nøkkelord`);
+    }
+  }
+  for (const k of fasit.krav) {
+    if (k.status !== "dekket" && k.status !== "hull") throw new Error(`Ugyldig fasit: ${k.id} har ukjent status`);
+    for (const felt of [k.bevis, k.tillatt_i_tillegg, k.forbudte_bevis]) {
+      if (!Array.isArray(felt) || felt.some((id) => typeof id !== "string")) {
+        throw new Error(`Ugyldig fasit: ${k.id} mangler bevislister`);
+      }
+    }
+    if (k.status === "dekket" && k.bevis.length === 0) throw new Error(`Ugyldig fasit: ${k.id} er dekket uten bevis`);
+    if (k.status === "hull" && k.bevis.length > 0) throw new Error(`Ugyldig fasit: ${k.id} er hull med bevis`);
+    if ([...k.bevis, ...k.tillatt_i_tillegg].some((id) => k.forbudte_bevis.includes(id))) {
+      throw new Error(`Ugyldig fasit: ${k.id} har bevis som også er forbudt`);
     }
   }
   return fasit;
@@ -80,4 +99,58 @@ export function sammenlignMedFasit(
     overskudd,
     tvetydige,
   };
+}
+
+export type BevisSammenligning = {
+  /** Krav som skal være dekket, men mangler bevis fra fasitens `bevis` (SM-5). */
+  manglerBevis: string[];
+  /** Krav som skal være hull, men har bevis, eller mangler fra tabellen. */
+  skulleVaertHull: string[];
+  /** Hull uten refleksjonsforslag (SM-6). */
+  utenForslag: string[];
+  /** `kravId/svarId` som er brukt som bevis, men står i `forbudte_bevis` (SM-C1). */
+  forbudte: string[];
+  /** `kravId/svarId` som verken står i `bevis` eller `tillatt_i_tillegg`. */
+  feilkoblinger: string[];
+  /** Tabellrader med ukjent `kravId`, eller flere rader for samme krav. */
+  uventedeRader: string[];
+};
+
+/**
+ * Sammenligner en bevistabell med fasiten, krav for krav (kravene i tabellen har
+ * fasitens ID-er K1–K5). Tomt overalt = riktig tabell.
+ */
+export function sammenlignBevisMedFasit(
+  tabell: readonly { kravId: string; bevis: readonly { svarId: string }[]; refleksjonsforslag: string }[],
+  fasit: Fasit,
+): BevisSammenligning {
+  const r: BevisSammenligning = {
+    manglerBevis: [],
+    skulleVaertHull: [],
+    utenForslag: [],
+    forbudte: [],
+    feilkoblinger: [],
+    uventedeRader: [],
+  };
+  const ider = fasit.krav.map((k) => k.id);
+  for (const [i, r2] of tabell.entries()) {
+    if (!ider.includes(r2.kravId) || tabell.findIndex((x) => x.kravId === r2.kravId) !== i) {
+      r.uventedeRader.push(r2.kravId);
+    }
+  }
+  for (const k of fasit.krav) {
+    const rad = tabell.find((x) => x.kravId === k.id);
+    const brukt = [...new Set(rad?.bevis.map((b) => b.svarId) ?? [])];
+    if (k.status === "dekket") {
+      if (!brukt.some((id) => k.bevis.includes(id))) r.manglerBevis.push(k.id);
+    } else {
+      if (!rad || brukt.length > 0) r.skulleVaertHull.push(k.id);
+      if (!rad || rad.refleksjonsforslag.trim() === "") r.utenForslag.push(k.id);
+    }
+    for (const id of brukt) {
+      if (k.forbudte_bevis.includes(id)) r.forbudte.push(`${k.id}/${id}`);
+      else if (k.status === "dekket" && !k.bevis.includes(id) && !k.tillatt_i_tillegg.includes(id)) r.feilkoblinger.push(`${k.id}/${id}`);
+    }
+  }
+  return r;
 }
