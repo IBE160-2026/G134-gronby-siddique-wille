@@ -14,6 +14,7 @@ import {
   kravrader,
   type Bevistabelltilstand,
 } from "@/kjerne/bevistabell";
+import { Eksportdialog } from "@/klient/eksport/eksportdialog";
 import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import type { Steg } from "@/klient/skall/steg";
 
@@ -133,7 +134,6 @@ export function Bevistabellflate() {
         )}
 
         <div className="flex flex-wrap justify-end gap-2.5">
-          {/* Epic 4: «Eksporter» kommer her. */}
           <Button
             size="lg"
             variant={tilstand === "ingen-krav" ? "default" : "outline"}
@@ -141,6 +141,8 @@ export function Bevistabellflate() {
           >
             Tilbake
           </Button>
+          {/* Eksporten krever en ferdig tabell, også når ingen krav er dekket. */}
+          {harTabell && <Eksportdialog />}
           {tilstand === "venter" && feilet && (
             <Button size="lg" onClick={proevIgjen}>
               Prøv igjen
