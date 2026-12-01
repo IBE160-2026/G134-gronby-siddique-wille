@@ -1,7 +1,12 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { INGEN_KRAV_A_KOBLE, KOBLER_KRAV } from "@/kjerne/bevistabell";
+import {
+  INGEN_KRAV_A_KOBLE,
+  KOBLER_KRAV,
+  OVERSKRIFT_BEVIS,
+  OVERSKRIFT_INGEN_DEKKET,
+} from "@/kjerne/bevistabell";
 import { tomOkt, type Okt } from "@/kjerne/okt";
 import { STANDARD_REFLEKSJON } from "@/kjerne/regler";
 import { Bevistabellflate } from "@/klient/bevistabell/bevistabellflate";
@@ -251,6 +256,49 @@ describe("Bevistabellflate – andre tilstander", () => {
     const html = vis();
     expect(html).toMatch(new RegExp(`<p role="status"[^>]*>${KOBLER_KRAV}</p>`));
     expect(html).not.toContain("<ul");
+  });
+
+  it("venter: skjelettrader skjult for skjermleseren, animert bare med motion-safe (story 3.8)", () => {
+    okt = { ...oktMedTabell(), bevistabell: null };
+    const html = vis();
+    expect(html).toMatch(
+      /<div aria-hidden="true"[^>]*>(<div class="[^"]*motion-safe:animate-pulse[^"]*"><\/div>){3}<\/div>/,
+    );
+    expect(html).not.toMatch(/\sanimate-pulse/);
+  });
+
+  it("tabell og uten krav: ingen skjelettrader", () => {
+    okt = oktMedTabell();
+    expect(vis()).not.toContain("animate-pulse");
+    okt = { ...oktMedTabell(), krav: [], bevistabell: null };
+    expect(vis()).not.toContain("animate-pulse");
+  });
+
+  it("alle krav er hull: overskriften endres, uten sitater og uten «Sitatene er dine egne ord»", () => {
+    okt = {
+      ...oktMedTabell(),
+      bevistabell: [
+        { kravId: "K1", bevis: [], refleksjonsforslag: "Tenk på et eksempel" },
+        { kravId: "K2", bevis: [], refleksjonsforslag: "" },
+        { kravId: "K3", bevis: [], refleksjonsforslag: "Tenk på: regneark?" },
+      ],
+    };
+    const html = vis();
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toContain(OVERSKRIFT_INGEN_DEKKET);
+    expect(html).not.toContain(OVERSKRIFT_BEVIS);
+    expect(html).not.toContain("Sitatene er dine egne ord");
+    expect(rader(html)).toHaveLength(3);
+    expect(html).toContain("Tenk på et eksempel");
+    expect(html).toContain(STANDARD_REFLEKSJON);
+  });
+
+  it("minst ett krav er dekket: vanlig overskrift og forklaring", () => {
+    okt = oktMedTabell();
+    const html = vis();
+    expect(html).toContain(OVERSKRIFT_BEVIS);
+    expect(html).not.toContain(OVERSKRIFT_INGEN_DEKKET);
+    expect(html).toContain("Sitatene er dine egne ord");
   });
 
   it("tabell: statusregionen kunngjør at tabellen er klar", () => {

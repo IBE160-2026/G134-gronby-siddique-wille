@@ -109,6 +109,22 @@ export function kravrader(okt: Bevisgrunnlag): Kravrad[] {
   });
 }
 
+/** Vanlig overskrift på Bevistabell (UX-DR11). */
+export const OVERSKRIFT_BEVIS = "Dette har du å vise til";
+
+/** Overskriften når alle krav er hull, uten negativ tone (UX-DR18, story 3.8). */
+export const OVERSKRIFT_INGEN_DEKKET = "Ingen av kravene er dekket ennå. Her er noe å tenke på.";
+
+/** Sant når det finnes krav og alle er hull. Tom liste regnes ikke som «ingen dekket». */
+export function ingenDekket(rader: readonly Kravrad[]): boolean {
+  return rader.length > 0 && rader.every((r) => r.status === "hull");
+}
+
+/** Overskriften på Bevistabell ut fra radene. */
+export function bevisoverskrift(rader: readonly Kravrad[]): string {
+  return ingenDekket(rader) ? OVERSKRIFT_INGEN_DEKKET : OVERSKRIFT_BEVIS;
+}
+
 /** Teksten mens bevistabellen bygges, ordrett fra EXPERIENCE.md. */
 export const KOBLER_KRAV = "Kobler krav til erfaringene dine …";
 
