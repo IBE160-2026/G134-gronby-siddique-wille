@@ -112,7 +112,9 @@ describe("Bevistabellflate – dekket rad (UX-DR11, UX-DR13)", () => {
     expect(k1).not.toContain("bevis til");
     expect(sitater(k2)).toHaveLength(1);
     expect(tekst(sitater(k2)[0])).toContain("Jeg fordelte oppgavene i gruppa");
-    const knapp = k2.match(/<button\b[^>]*>([\s\S]*?)<\/button>/);
+    const knapp = [...k2.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].find((k) =>
+      tekst(k[1]).includes("bevis til"),
+    );
     expect(knapp && tekst(knapp[1])).toBe("+2 bevis til");
     expect(knapp?.[0]).toContain('aria-expanded="false"');
   });
@@ -225,6 +227,26 @@ describe("Bevistabellflate – hull-rad (UX-DR12, story 3.5)", () => {
     const html = vis();
     expect(tekst(radMed(html, "Kundekontakt under tidspress"))).not.toContain("Tenk på");
     expect(tekst(radMed(html, "Samarbeid i team"))).not.toContain("Tenk på");
+  });
+});
+
+describe("Bevistabellflate – «Vis i samtalen» (UX-DR14, story 3.4)", () => {
+  const knapper = (html: string) =>
+    [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].map((k) => tekst(k[1]));
+
+  it("står ved det viste sitatet på hver dekket rad, ikke på hull-rader", () => {
+    okt = oktMedTabell();
+    const [k1, k2, k3] = rader(vis());
+    expect(knapper(k1)).toEqual(["Vis i samtalen"]);
+    expect(knapper(k2)).toEqual(["Vis i samtalen", "+2 bevis til"]);
+    expect(knapper(k3)).toEqual([]);
+  });
+
+  it("er en knapp med link-stil som åpner en dialog", () => {
+    okt = oktMedTabell();
+    const lenke = rader(vis())[0].match(/<button\b[^>]*>Vis i samtalen<\/button>/)?.[0] ?? "";
+    expect(lenke).toMatch(/\btext-primary\b/);
+    expect(lenke).toContain('aria-haspopup="dialog"');
   });
 });
 

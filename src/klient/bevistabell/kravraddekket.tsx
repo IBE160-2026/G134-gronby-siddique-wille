@@ -5,6 +5,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { DEKKET, flereBevisTekst, type Kravrad } from "@/kjerne/bevistabell";
 
 import { Bevissitat } from "./bevissitat";
+import { VisISamtalen } from "./visisamtalen";
 
 type Dekket = Extract<Kravrad, { status: "dekket" }>;
 
@@ -26,7 +27,7 @@ export function KravradDekket({ rad }: { rad: Dekket }) {
       </div>
       <p className="text-sm text-muted-foreground">Fra: {rad.erfaringsnavn.join(", ")}</p>
       <Bevissitat sitat={forste.sitat} />
-      {/* Story 3.4: «Vis i samtalen» for `forste.svarId` kommer her. */}
+      <VisISamtalen svarId={forste.svarId} kravtekst={rad.kravtekst} />
 
       {resten.length > 0 && (
         <Collapsible className="flex flex-col gap-3">
@@ -44,7 +45,7 @@ export function KravradDekket({ rad }: { rad: Dekket }) {
               <div key={`${bevis.erfaringId}-${bevis.svarId}-${i}`} className="flex flex-col gap-2">
                 <p className="text-sm text-muted-foreground">Fra: {bevis.erfaringsnavn}</p>
                 <Bevissitat sitat={bevis.sitat} />
-                {/* Story 3.4: «Vis i samtalen» for `bevis.svarId` kommer her. */}
+                <VisISamtalen svarId={bevis.svarId} kravtekst={rad.kravtekst} />
               </div>
             ))}
           </CollapsibleContent>
