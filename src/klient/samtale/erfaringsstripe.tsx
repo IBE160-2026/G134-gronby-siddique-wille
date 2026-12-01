@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
@@ -17,7 +19,7 @@ import { useOkt } from "@/klient/okt/kontekst";
 import { Sidepanel } from "./sidepanel";
 
 /** «2 av 3 · Vis erfaringer». Over målet står bare antallet. */
-function stripetekst(antall: number): string {
+export function stripetekst(antall: number): string {
   const teller = antall > MAAL_ERFARINGER ? `${antall}` : `${antall} av ${MAAL_ERFARINGER}`;
   return `${teller} · Vis erfaringer`;
 }
@@ -37,6 +39,19 @@ const STRIPE = "w-full justify-start rounded-none border-b border-border px-4 py
  */
 export function Erfaringsstripe() {
   const tekst = stripetekst(antallFangede(useOkt()));
+  const [sheetApen, setSheetApen] = useState(false);
+
+  // Sheet-en gjelder bare under `md`. Når skjermen vokser forbi `md` (rotasjon,
+  // vindusendring) lukkes den, så den ikke blir stående åpen og fange fokus
+  // utenfor den skjulte utløseren.
+  useEffect(() => {
+    const md = window.matchMedia("(min-width: 768px)");
+    const lukk = () => {
+      if (md.matches) setSheetApen(false);
+    };
+    md.addEventListener("change", lukk);
+    return () => md.removeEventListener("change", lukk);
+  }, []);
 
   return (
     <div className="shrink-0 lg:hidden">
@@ -49,7 +64,7 @@ export function Erfaringsstripe() {
         </CollapsibleContent>
       </Collapsible>
 
-      <Sheet>
+      <Sheet open={sheetApen} onOpenChange={setSheetApen}>
         <SheetTrigger render={<Button variant="ghost" className={`${STRIPE} md:hidden`} />}>
           {tekst}
         </SheetTrigger>
