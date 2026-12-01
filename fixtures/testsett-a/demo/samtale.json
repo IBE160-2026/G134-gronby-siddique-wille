@@ -1,0 +1,232 @@
+[
+  {
+    "sporsmal": {
+      "tekst": "Hei! Fortell litt om hva du har drevet med ved siden av studiene de siste årene. Jobb, verv, prosjekter – alt teller.",
+      "gjelder": null
+    },
+    "endringer": []
+  },
+  {
+    "sporsmal": {
+      "tekst": "Butikkjobben høres interessant ut. Hva er rollen din der?",
+      "gjelder": {
+        "ny": "n1"
+      }
+    },
+    "endringer": [
+      {
+        "type": "opprett",
+        "ny": "n1",
+        "tittel": "Salgsmedarbeider i sportsbutikk (tre år, deltid)"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Kan du beskrive en travel dag? Hva gjør du konkret når det er mye folk i butikken?",
+      "gjelder": "E1"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E1",
+        "felt": "rolle",
+        "tekst": "Salgsmedarbeider på Brattli Sport, rundt 15 timer i uka i tre år, med ansvar for kassa på lørdager det siste året."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E1",
+        "felt": "rolle",
+        "svarId": "S2"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Hvordan gikk det? Fikk du tilbakemeldinger, eller merket du at det du gjorde hadde en effekt?",
+      "gjelder": "E1"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E1",
+        "felt": "handling",
+        "tekst": "Står i kassa i travle perioder, svarer på spørsmål om størrelser og bytter, og informerer kunder bakerst i køen om ventetiden."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E1",
+        "felt": "handling",
+        "svarId": "S3"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Du nevnte skole. Har du vært med på gruppearbeid der du hadde en spesiell rolle?",
+      "gjelder": {
+        "ny": "n2"
+      }
+    },
+    "endringer": [
+      {
+        "type": "opprett",
+        "ny": "n2",
+        "tittel": "Uformell leder for prosjektgruppe (fem studenter)"
+      },
+      {
+        "type": "settTekst",
+        "erfaring": "E1",
+        "felt": "resultat",
+        "tekst": "Færre klager på kø, fikk ansvar for å lære opp fire nye ekstrahjelper, og en kunde nevnte henne med navn i en kundeundersøkelse."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E1",
+        "felt": "resultat",
+        "svarId": "S4"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Hva gjorde du konkret for å ta tak?",
+      "gjelder": "E2"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E2",
+        "felt": "rolle",
+        "tekst": "Uformell leder for en gruppe på fem i et prosjektfag i andre året."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E2",
+        "felt": "rolle",
+        "svarId": "S5"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Hvordan endte prosjektet?",
+      "gjelder": "E2"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E2",
+        "felt": "handling",
+        "tekst": "Lagde plan med frister, fordelte oppgaver, holdt ukentlige møter og løste en uenighet i gruppa med et kompromiss."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E2",
+        "felt": "handling",
+        "svarId": "S6"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Fortell om utvekslingen. Hvor var du, og hva gjorde du der?",
+      "gjelder": {
+        "ny": "n3"
+      }
+    },
+    "endringer": [
+      {
+        "type": "opprett",
+        "ny": "n3",
+        "tittel": "Utvekslingssemester i Valencia"
+      },
+      {
+        "type": "settTekst",
+        "erfaring": "E2",
+        "felt": "resultat",
+        "tekst": "Leverte en uke før fristen, fikk B, og alle på gruppa ga positiv tilbakemelding på samarbeidet."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E2",
+        "felt": "resultat",
+        "svarId": "S7"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Hva var mest krevende der, og hvordan løste du det?",
+      "gjelder": "E3"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E3",
+        "felt": "rolle",
+        "tekst": "Utvekslingsstudent ett semester med all undervisning på engelsk, og medlem av en internasjonal gruppe."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E3",
+        "felt": "rolle",
+        "svarId": "S8"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Og hvordan gikk det?",
+      "gjelder": "E3"
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E3",
+        "felt": "handling",
+        "tekst": "Holdt sluttpresentasjonen for gruppa på engelsk og skrev den skriftlige rapporten på engelsk sammen med en annen."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E3",
+        "felt": "handling",
+        "svarId": "S9"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Gjorde du noe annet mens du var i Spania som du lærte noe av?",
+      "gjelder": null
+    },
+    "endringer": [
+      {
+        "type": "settTekst",
+        "erfaring": "E3",
+        "felt": "resultat",
+        "tekst": "Bestod alle tre fagene, presentasjonen fikk ros av foreleseren, og hun er nå trygg på engelsk muntlig og skriftlig."
+      },
+      {
+        "type": "leggTilKilde",
+        "erfaring": "E3",
+        "felt": "resultat",
+        "svarId": "S10"
+      }
+    ]
+  },
+  {
+    "sporsmal": {
+      "tekst": "Er det noe annet du har gjort? Verktøy du har brukt, kurs eller verv?",
+      "gjelder": null
+    },
+    "endringer": []
+  },
+  {
+    "sporsmal": {
+      "tekst": "Takk! Jeg har fanget tre erfaringer: butikkjobben, gruppeprosjektet og utvekslingen. Stemmer oppsummeringen, eller vil du rette noe?",
+      "gjelder": null
+    },
+    "endringer": []
+  }
+]

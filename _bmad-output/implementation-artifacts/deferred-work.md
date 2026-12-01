@@ -173,6 +173,15 @@
   summary: Når både nøkkel og demodata mangler, peker «Ingen API-nøkkel funnet. Se README, eller prøv demomodus.» på en deaktivert knapp.
   evidence: Blind Hunter. Teksten er fast mikrotekst i EXPERIENCE.md, så UX avgjør om tilfellet trenger en egen tekst (f.eks. «Ingen API-nøkkel funnet. Se README.»).
 
+## Deferred from: code review of spec-1-13-demomodus-for-samtalen (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Fokus går tapt til `<body>` når «Neste» fjernes etter siste manussvar. Flytt fokus til «Gå videre til oppsummering» eller «Ferdig» når «Neste» blir til «Gå videre» i story 5.1.
+  evidence: Edge Case Hunter. `manusFerdig` fjerner knappen mens den kan ha fokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Annonsen må låses til testannonse A i demomodus (siste AC i 1.13); hører hjemme i story 2.4 og er ikke gjort her.
+  evidence: Annonsefeltet ble laget i 2.1, og ingen demoflyt for kravuttrekk finnes ennå.
+
 ## Deferred from: code review of spec-2-3-kravliste (2026-11-27)
 
 - source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
