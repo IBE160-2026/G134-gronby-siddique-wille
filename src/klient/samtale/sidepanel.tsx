@@ -1,6 +1,7 @@
 "use client";
 
 import { useOkt } from "@/klient/okt/kontekst";
+import { cn } from "@/lib/utils";
 
 import { Erfaringskort } from "./erfaringskort";
 
@@ -10,10 +11,10 @@ import { Erfaringskort } from "./erfaringskort";
  * er opprettet. Oppdateres når reduceren fletter inn endringer fra
  * `/api/samtale` (`mottaSamtaleSvar`).
  */
-export function Sidepanel() {
+export function Sidepanel({ className }: { className?: string }) {
   const { erfaringer } = useOkt();
   return (
-    <div className="flex h-full flex-col gap-3 overflow-y-auto py-6">
+    <div className={cn("flex h-full flex-col gap-3 overflow-y-auto py-6", className)}>
       {erfaringer.length === 0 ? (
         <p className="text-sm text-muted-foreground">Erfaringene dine dukker opp her.</p>
       ) : (
