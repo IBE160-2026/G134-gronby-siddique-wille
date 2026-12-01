@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 00:00
-last_updated: 11-30-2026 15:50
+last_updated: 12-01-2026 15:30
 project: G134-gronby-siddique-wille
 project_key: NOKEY
 tracking_system: file-system
@@ -46,8 +46,8 @@ development_status:
   1-8-samtalerute-som-stiller-og-mottar-oppfølgingsspørsmål: done
   1-9-erfaringskort-r-h-r-brikker-og-fanget-logikk: done
   1-10-terskelregler-for-oppfølgingsspørsmål: done
-  1-11-fremdriftsmåler-og-ferdig-knapp: review
-  1-12-oppsummeringsside-med-retting-av-erfaringer: review
+  1-11-fremdriftsmåler-og-ferdig-knapp: done
+  1-12-oppsummeringsside-med-retting-av-erfaringer: done
   1-13-demomodus-for-samtalen: done
   1-14-beforeunload-varsel-og-ny-økt-med-bekreftelse: done
   1-15-stegindikator-skall-og-tilgjengelighet-for-samtaleflaten: done
@@ -67,16 +67,16 @@ development_status:
   epic-3: in-progress
   3-1-bevisrute-som-kobler-krav-til-erfaring: done
   3-2-sitatverifisering-i-kjernen: review
-  3-3-kravrad-dekket-med-bevissitat: backlog
-  3-4-vis-i-samtalen: backlog
-  3-5-kravrad-hull-med-refleksjonsforslag: backlog
+  3-3-kravrad-dekket-med-bevissitat: review
+  3-4-vis-i-samtalen: review
+  3-5-kravrad-hull-med-refleksjonsforslag: review
   3-6-demomodus-for-bevistabell-med-k5-fellen: done
   3-7-kjernetester-for-bevis-mot-testsett-a: done
-  3-8-ventetilstand-og-ingen-krav-dekket: backlog
+  3-8-ventetilstand-og-ingen-krav-dekket: review
   epic-3-retrospective: optional
 
   epic-4: backlog
-  4-1-eksportfunksjon-i-kjernen: backlog
+  4-1-eksportfunksjon-i-kjernen: review
   4-2-eksportdialog-med-forhåndsvisning-og-kopiering: backlog
   4-3-nedlasting-av-txt-og-feilhåndtering-ved-kopiering: backlog
   epic-4-retrospective: optional

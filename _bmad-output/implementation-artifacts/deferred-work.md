@@ -178,6 +178,14 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-samtalerute-for-kravuttrekk.md`
   summary: DOM-test av `Annonsesteg`: klikk på «Finn krav» kaller `startKravuttrekk` med gjeldende `okt`, utkastet og ekte `dispatch`, og går til `/krav`.
   evidence: Verification Gap. Krever jsdom (samme åpne punkt som 1.3 og 1.6). Logikken i `startKravuttrekk` er testet med falsk og ekte reducer; bare én linje kobling står igjen.
+## Deferred from: code review of spec-1-13-demomodus-for-samtalen (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Fokus går tapt til `<body>` når «Neste» fjernes etter siste manussvar. Flytt fokus til «Gå videre til oppsummering» eller «Ferdig» når «Neste» blir til «Gå videre» i story 5.1.
+  evidence: Edge Case Hunter. `manusFerdig` fjerner knappen mens den kan ha fokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`
+  summary: Annonsen må låses til testannonse A i demomodus (siste AC i 1.13); hører hjemme i story 2.4 og er ikke gjort her.
+  evidence: Annonsefeltet ble laget i 2.1, og ingen demoflyt for kravuttrekk finnes ennå.
 
 ## Deferred from: code review of spec-1-13-demomodus-for-samtalen (2026-11-29)
 
@@ -199,3 +207,18 @@
 - source_spec: `_bmad-output/specs/spec-2-3-kravliste/SPEC.md`
   summary: EXPERIENCE.md sier at studenten «sendes tilbake til Annonse» ved tom kravliste og har ingen tekst for ikke-startet. Specen viser forklaring og «Tilbake», og bruker en foreløpig ikke-startet-tekst. UX oppdaterer EXPERIENCE.md eller endrer teksten.
   evidence: Blind Hunter.
+
+## Deferred from: code review of spec-3-3-kravrad-dekket (2026-11-29)
+
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Effekten på Bevistabell (kall ved venter, feiltoast og «Prøv igjen») har ingen automatisk test, fordi `renderToString` ikke kjører effekter og Vitest kjører i `node`. Samme gap som Samtaleflate. Krever et DOM-testmiljø.
+  evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
+- source_spec: `_bmad-output/specs/spec-3-3-kravrad-dekket/SPEC.md`
+  summary: Statusregionene på Krav og Bevistabell har tekst allerede ved første rendering, så noen skjermlesere kunngjør ikke «Leser annonsen …» / «Kobler krav …». Bør løses samlet, f.eks. ved å fylle regionen etter mount.
+  evidence: Blind Hunter.
+
+## Deferred from: code review of spec-3-4-vis-i-samtalen (2026-11-29)
+
+- source_spec: `_bmad-output/specs/spec-3-4-vis-i-samtalen/SPEC.md`
+  summary: Rullingen i Chatlogg (bunnen på Samtale, og det markerte svaret uten bunnfølging i «Vis i samtalen») og fokus/Esc i Sheet har ingen automatisk test. Begge krever DOM-testmiljø og sjekkes manuelt til det finnes.
+  evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
