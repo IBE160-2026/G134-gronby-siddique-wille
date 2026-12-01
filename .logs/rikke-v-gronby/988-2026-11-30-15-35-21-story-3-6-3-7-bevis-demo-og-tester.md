@@ -19,3 +19,20 @@ Implementere Story 3.6 (demomodus for bevistabell med K5-fellen) og 3.7 (kjernet
 - `STANDARD_REFLEKSJON`-fallback (3.5) er ikke testet av demosvaret.
 - 3.2 står fortsatt som `review` i sprint-status.
 - `eslint-grenser.test.ts` fikk tidsavbrudd under full kjøring (eksisterende punkt).
+
+## 2026-12-01 kl. 17:31 — Rikke V. Gronby
+
+### Oppgave
+Hente siste main inn i story-3-6-3-7-bevis-demo-og-tester, løse konflikten i sprint-status.yaml (3-6 og 3-7 = done, resten følger main), kjøre testene og pushe.
+
+### Plan
+- `git merge origin/main`, løs konflikten i sprint-status.yaml ved å ta main sin side og sette 3-6/3-7 til done.
+- Kjør `npm test`, push.
+
+### Resultat
+- Merge-commit f395f20 pushet til origin/story-3-6-3-7-bevis-demo-og-tester.
+- sprint-status.yaml: `last_updated` fra main; 3-3/3-4/3-5/3-8 = review (fra main); 3-6 og 3-7 = done.
+- Tester: 753/753 grønne. Første kjøring hadde én timeout (5 s) i tests/oppsett/eslint-grenser.test.ts; filen alene og full kjøring på nytt besto.
+
+### Åpne punkter
+- tests/oppsett/eslint-grenser.test.ts kan være ustabil: første ESLint-test tidsavbrøt på 5 s ved kald start under full parallell kjøring. Vurder høyere testTimeout for den filen.
