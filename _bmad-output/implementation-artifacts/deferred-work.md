@@ -173,6 +173,11 @@
   summary: Når både nøkkel og demodata mangler, peker «Ingen API-nøkkel funnet. Se README, eller prøv demomodus.» på en deaktivert knapp.
   evidence: Blind Hunter. Teksten er fast mikrotekst i EXPERIENCE.md, så UX avgjør om tilfellet trenger en egen tekst (f.eks. «Ingen API-nøkkel funnet. Se README.»).
 
+## Deferred from: code review of spec-2-2-samtalerute-for-kravuttrekk (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-samtalerute-for-kravuttrekk.md`
+  summary: DOM-test av `Annonsesteg`: klikk på «Finn krav» kaller `startKravuttrekk` med gjeldende `okt`, utkastet og ekte `dispatch`, og går til `/krav`.
+  evidence: Verification Gap. Krever jsdom (samme åpne punkt som 1.3 og 1.6). Logikken i `startKravuttrekk` er testet med falsk og ekte reducer; bare én linje kobling står igjen.
 ## Deferred from: code review of spec-1-13-demomodus-for-samtalen (2026-11-29)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-13-demomodus-for-samtalen.md`

@@ -6,14 +6,16 @@ import { useState } from "react";
 import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 
 import { Annonseflate } from "./annonseflate";
+import { hentKrav } from "./api";
+import { startKravuttrekk } from "./kravuttrekk";
 
 /**
  * Kobler Annonse til økten (AD-4). Utkastet lever lokalt mens studenten
  * skriver, så `versjon` ikke øker for hvert tegn. Først ved «Finn krav»
  * lagres teksten i økten (`settAnnonse`), som tømmer krav og bevistabell når
- * annonsen er endret (AD-14). Kallet til `/api/krav` med
- * `lagKravForesporsel(okt)` kommer i story 2.2; Krav-flaten (2.3) viser bare
- * `okt.krav`.
+ * annonsen er endret (AD-14). Kravkallet sendes av `startKravuttrekk`.
+ * Kallet avbrytes ikke når Annonse forlates, så svaret når økten på `/krav`.
+ * Feil vises av kravflaten (story 2.6).
  */
 export function Annonsesteg() {
   const okt = useOkt();
@@ -24,7 +26,7 @@ export function Annonsesteg() {
 
   function finnKrav() {
     setSender(true);
-    dispatch({ type: "settAnnonse", tekst: utkast });
+    void startKravuttrekk(okt, utkast, { dispatch, hentKrav: (f) => hentKrav(f) });
     router.push("/krav");
   }
 

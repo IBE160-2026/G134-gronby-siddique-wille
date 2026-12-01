@@ -36,6 +36,11 @@
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — «Ferdig» (1.11) og «Ny økt» (1.14) gjør ingenting ennå
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — UX godkjenner ordlyden i `MAKS_ERFARINGER_SPORSMAL`
 - [ ] 2026-11-25 [story-1-8-samtalerute](993-2026-11-25-21-16-38-story-1-8-samtalerute.md) — DOM-tester for `Samtaleflate` og `Flytskall` (står i deferred-work.md)
+- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Story 2.6: feiltoast med «Prøv igjen» når kravuttrekket feiler; i dag venter `/krav` uten beskjed
+- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Story 2.4: `fixtures/testsett-a/demo/krav.json` mangler, demo gir `ugyldig_svar`
+- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — DOM-test av `Annonsesteg` (står i deferred-work.md)
+- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Prøv `prompts/krav.md` mot testannonse A med ekte nøkkel, og vurder annonser med «Det er en fordel om», «Personlige egenskaper» eller prosa
+- [ ] 2026-11-29 [story-2-2-kravuttrekk](992-2026-11-29-12-53-44-story-2-2-kravuttrekk.md) — Merge 2.2 sammen med 2.3 (`story-2-3-kravliste`)
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Prøv demoflyten i nettleseren (Prøv demomodus → Neste × 12): erfaringskort fylles, banner synlig, «Gå videre til oppsummering» dukker opp
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Lag `krav.json` og `bevis.json` i `fixtures/testsett-a/demo/` (falskt sitat på K5, AD-11) i Epic 2–3
 - [ ] 2026-11-29 [story-1-13-demo-samtale](992-2026-11-29-12-27-09-story-1-13-demo-samtale.md) — Lås annonsen til testannonse A i demomodus (siste AC i 1.13, hører til story 2.4)
