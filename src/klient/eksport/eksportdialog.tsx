@@ -17,13 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { lagEksport } from "@/kjerne/eksport";
 import { useOkt } from "@/klient/okt/kontekst";
 
-import {
-  KOPIERING_FEILET,
-  KOPIERT,
-  eksportfilnavn,
-  kopierTekst,
-  lastNedTekst,
-} from "./handlinger";
+import { eksportfilnavn, kopierTekst, kopiutfall, lastNedTekst, nesteStatus } from "./handlinger";
 
 export const EKSPORTER = "Eksporter";
 export const DIALOG_TITTEL = "Eksport";
@@ -59,8 +53,11 @@ export function Eksportdialog() {
   );
 }
 
-/** Leser økten bare mens dialogen er åpen (innholdet mountes ved åpning). */
-function Eksportinnhold() {
+/**
+ * Leser økten bare mens dialogen er åpen (innholdet mountes ved åpning).
+ * Eksportert så koblingen økt → `lagEksport` → forhåndsvisning kan testes.
+ */
+export function Eksportinnhold() {
   const { krav, bevistabell, erfaringer, logg } = useOkt();
   const tekst = useMemo(
     () => lagEksport({ krav, bevistabell, erfaringer, logg }),
@@ -82,20 +79,20 @@ export function Eksportvisning({ tekst }: { tekst: string }) {
   const [status, setStatus] = useState("");
 
   async function kopier() {
-    // Tøm først, så samme melding to ganger på rad også kunngjøres.
-    setStatus("");
-    const resultat = await kopierTekst(tekst);
-    if (resultat === "kopiert") {
-      setMarkert(false);
-      setStatus(KOPIERT);
-      toast(KOPIERT, { id: KOPI_TOAST });
+    const { melding, feil } = kopiutfall(await kopierTekst(tekst));
+    setMarkert(feil);
+    setStatus((forrige) => nesteStatus(forrige, melding));
+    if (!feil) {
+      toast(melding, { id: KOPI_TOAST });
       return;
     }
-    setMarkert(true);
-    setStatus(KOPIERING_FEILET);
-    toast.error(KOPIERING_FEILET, { id: KOPI_TOAST });
-    felt.current?.focus();
-    felt.current?.select();
+    toast.error(melding, { id: KOPI_TOAST });
+    const omrade = felt.current;
+    if (!omrade) return;
+    omrade.focus();
+    omrade.select();
+    // iOS Safari ignorerer ofte select() på et skrivebeskyttet felt.
+    omrade.setSelectionRange(0, omrade.value.length);
   }
 
   return (

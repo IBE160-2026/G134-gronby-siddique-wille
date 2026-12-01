@@ -2,13 +2,16 @@ import { describe, expect, it, vi } from "vitest";
 
 import { lagEksport } from "@/kjerne/eksport";
 import {
+  FRIGJOR_ETTER_MS,
   KOPIERING_FEILET,
   KOPIERT,
   TXT_TYPE,
   eksportfilnavn,
   kopierTekst,
   lagTxtFil,
+  kopiutfall,
   lastNedTekst,
+  nesteStatus,
   type Nedlastingsmiljo,
 } from "@/klient/eksport/handlinger";
 
@@ -93,6 +96,30 @@ describe("kopierTekst", () => {
   });
 });
 
+describe("kopiutfall (UX-DR18)", () => {
+  it("kopiert: bekreftelsen, ingen feil og ingen markering", () => {
+    expect(kopiutfall("kopiert")).toEqual({ melding: KOPIERT, feil: false });
+  });
+
+  it("feilet: feilmeldingen, og teksten skal markeres", () => {
+    expect(kopiutfall("feilet")).toEqual({ melding: KOPIERING_FEILET, feil: true });
+  });
+});
+
+describe("nesteStatus", () => {
+  it("bytter til en ny melding uendret", () => {
+    expect(nesteStatus("", KOPIERT)).toBe(KOPIERT);
+    expect(nesteStatus(KOPIERT, KOPIERING_FEILET)).toBe(KOPIERING_FEILET);
+  });
+
+  it("endrer en gjentatt melding usynlig, så den kunngjøres på nytt", () => {
+    const andre = nesteStatus(KOPIERT, KOPIERT);
+    expect(andre).not.toBe(KOPIERT);
+    expect(andre.trim()).toBe(KOPIERT);
+    expect(nesteStatus(andre, KOPIERT)).toBe(KOPIERT);
+  });
+});
+
 describe("lastNedTekst", () => {
   function falsktMiljo() {
     const lenke = { href: "", download: "", hidden: false, click: vi.fn(), remove: vi.fn() };
@@ -110,9 +137,9 @@ describe("lastNedTekst", () => {
         }),
         revokeObjectURL: vi.fn(),
       },
-      setTimeout: (handling: () => void) => {
+      setTimeout: vi.fn((handling: () => void) => {
         ventende.push(handling);
-      },
+      }),
     };
     return {
       miljo: miljo as unknown as Nedlastingsmiljo,
@@ -140,10 +167,12 @@ describe("lastNedTekst", () => {
     expect(await blob?.text()).toBe(EKSPORT);
   });
 
-  it("frigjør adressen først etter klikket, ikke i samme tikk", () => {
+  it("frigjør adressen først etter en god stund, så nedlastingen rekker å starte", () => {
     const f = falsktMiljo();
     lastNedTekst(EKSPORT, "x.txt", f.miljo);
     expect(f.raw.URL.revokeObjectURL).not.toHaveBeenCalled();
+    expect(FRIGJOR_ETTER_MS).toBeGreaterThanOrEqual(10_000);
+    expect(f.raw.setTimeout).toHaveBeenCalledExactlyOnceWith(expect.any(Function), FRIGJOR_ETTER_MS);
     f.kjorVentende();
     expect(f.raw.URL.revokeObjectURL).toHaveBeenCalledExactlyOnceWith("blob:eksport");
   });

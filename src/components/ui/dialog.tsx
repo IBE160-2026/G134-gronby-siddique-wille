@@ -70,8 +70,7 @@ function DialogContent({
               />
             }
           >
-            <XIcon
-            />
+            <XIcon />
             <span className="sr-only">Lukk</span>
           </DialogPrimitive.Close>
         )}
@@ -158,4 +157,3 @@ export {
   DialogTitle,
   DialogTrigger,
 }
-
