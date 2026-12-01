@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 00:00
-last_updated: 12-01-2026 15:30
+last_updated: 12-01-2026 22:30
 project: G134-gronby-siddique-wille
 project_key: NOKEY
 tracking_system: file-system
@@ -56,23 +56,23 @@ development_status:
   epic-1-retrospective: optional
 
   epic-2: in-progress
-  2-1-annonsefelt-med-terskel-for-finn-krav: review
+  2-1-annonsefelt-med-terskel-for-finn-krav: done
   2-2-samtalerute-for-kravuttrekk: done
-  2-3-kravliste-side: review
+  2-3-kravliste-side: done
   2-4-demomodus-for-kravuttrekk: done
   2-5-kjernetester-for-kravuttrekk-mot-testsett-a: done
   2-6-feilhåndtering-ved-kravuttrekk: backlog
   epic-2-retrospective: optional
 
-  epic-3: in-progress
+  epic-3: done
   3-1-bevisrute-som-kobler-krav-til-erfaring: done
-  3-2-sitatverifisering-i-kjernen: review
-  3-3-kravrad-dekket-med-bevissitat: review
-  3-4-vis-i-samtalen: review
-  3-5-kravrad-hull-med-refleksjonsforslag: review
+  3-2-sitatverifisering-i-kjernen: done
+  3-3-kravrad-dekket-med-bevissitat: done
+  3-4-vis-i-samtalen: done
+  3-5-kravrad-hull-med-refleksjonsforslag: done
   3-6-demomodus-for-bevistabell-med-k5-fellen: done
   3-7-kjernetester-for-bevis-mot-testsett-a: done
-  3-8-ventetilstand-og-ingen-krav-dekket: review
+  3-8-ventetilstand-og-ingen-krav-dekket: done
   epic-3-retrospective: optional
 
   epic-4: backlog
