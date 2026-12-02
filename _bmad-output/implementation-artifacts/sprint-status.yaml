@@ -82,7 +82,7 @@ development_status:
   epic-4-retrospective: optional
 
   epic-5: backlog
-  5-1-sammenhengende-demoscript-gjennom-hele-flyten: backlog
+  5-1-sammenhengende-demoscript-gjennom-hele-flyten: review
   5-2-readme-med-demomodus-og-k5-forklaring-for-sensor: review
   5-3-valgfrie-evalueringstester-mot-ekte-modell: backlog
   5-4-manglende-demodata: backlog
