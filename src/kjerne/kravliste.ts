@@ -31,6 +31,9 @@ export function kravlistetilstand(okt: Kravtilstand): Kravlistetilstand {
 export const INGEN_KRAV =
   "Vi fant ingen tydelige krav i teksten. Sjekk at du limte inn hele annonsen.";
 
+/** Teksten når modellkallet feiler (UX-DR18), ordrett fra epics.md. */
+export const KRAV_FEILTEKST = "Noe gikk galt. Prøv igjen.";
+
 /** Teksten mens kravuttrekket pågår, ordrett fra EXPERIENCE.md. */
 export const LESER_ANNONSEN = "Leser annonsen …";
 
