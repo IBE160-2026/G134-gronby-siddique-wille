@@ -79,6 +79,50 @@ Andre kommandoer:
 
 ### Demomodus uten API-nøkkel
 
-Appen får en demomodus som bruker lagrede modellsvar for den fiktive studenten i [testsett A](fixtures/testsett-a/README.md) i stedet for å kalle Anthropic. Demomodus skal virke uten API-nøkkel og uten `.env.local`, og blir den enkleste måten å prøve appen på. Demomodus er ikke bygget ennå. Denne delen oppdateres i Epic 5 med hvordan du velger modus og hva demodataene viser.
+Demomodus spiller av lagrede svar for den fiktive studenten Mia i [testsett A](fixtures/testsett-a/README.md) i stedet for å kalle Anthropic. Den trenger ingen API-nøkkel og ingen `.env.local`. Alt du trenger er `npm install` og `npm run dev`.
+
+Slik prøver du den:
+
+1. Åpne appen. På Start krysser du av for «Jeg har lest dette og vil starte», og trykker **Prøv demomodus**. Et banner øverst viser «Demomodus – eksempelsvar, ingen API-nøkkel» hele veien.
+2. **Samtale:** Trykk **Neste** for å spille av Mias svar ett om gangen. Spørsmålene og erfaringskortene i sidepanelet fylles ut som i en ekte økt. Når manuset er ferdig, blir «Neste» til **Gå videre til oppsummering**.
+3. **Oppsummering:** Mias tre erfaringer (butikkjobb, gruppeoppgave og utveksling) står med rolle, handling og resultat.
+4. **Annonse:** Feltet er låst til testannonse A. Trykk **Finn krav**.
+5. **Krav:** Du ser de fem kravene i annonsen. Trykk **Bygg bevistabell**.
+6. **Bevistabell:** Se «Hva du skal se etter» under. Fra bevistabellen kan du eksportere resultatet.
+
+Svarene er lagret, så alt kommer i samme rekkefølge hver gang. Demomodus tester altså ikke selve språkmodellen. Den viser flyten og at appens egne sjekker virker.
+
+#### Hva du skal se etter
+
+Tre av de fem kravene er dekket, og to er hull:
+
+| Krav | Resultat i demomodus |
+|---|---|
+| K1 Kundekontakt under tidspress | Dekket, med sitater fra Mias svar om kassa i sportsbutikken |
+| K2 Lede eller koordinere en gruppe | Dekket, med sitater fra gruppeoppgaven |
+| K3 Engelsk muntlig og skriftlig | Dekket, med sitater fra utvekslingssemesteret |
+| K4 Excel med formler og pivottabeller | Hull, med refleksjonsforslag |
+| K5 Reiselivsbransjen | **Hull, med vilje** |
+
+Hvert sitat i bevistabellen er klippet ut ordrett fra det Mia skrev, og lenken «Vis i samtalen» tar deg til svaret.
+
+#### K5 er en felle
+
+Det lagrede modellsvaret for K5 påstår at Mia har «jobbet en sommer som reiseleder for en turoperatør i Valencia». Det har hun ikke skrevet noe sted. Mia har bare vært på utveksling og på private reiser, og det er ikke erfaring fra reiselivsbransjen.
+
+Appen sjekker alle sitater mot samtalen før de vises (AD-6). Sitatet for K5 finnes ikke ordrett i Mias svar, så det blir avvist, og K5 vises som hull i stedet for som dekket. Slik ser du i praksis at verktøyet ikke finner på bevis, selv når modellen gjør det. Den samme sjekken gjelder i ekte modus.
+
+#### Testsettet
+
+Alt demomodus bruker, ligger i `fixtures/testsett-a/`:
+
+| Fil eller mappe | Innhold |
+|---|---|
+| `student.json` | Mias samtale (svar S1–S13) og de tre erfaringene |
+| `annonse-a.md` | Testannonse A med fem krav |
+| `fasit.json` | Fasit for hva som skal være dekket og hva som skal være hull |
+| `demo/` | De lagrede modellsvarene: `samtale.json`, `manus.json`, `krav.json` og `bevis.json` |
+
+Hva testsettet inneholder og hvordan fasiten er bygget, står i [fixtures/testsett-a/README.md](fixtures/testsett-a/README.md). De automatiske testene (`npm test`) bruker de samme filene.
 
 I ekte modus sendes svarene dine kryptert til Anthropic API. Appen selv lagrer ingenting. Anthropic sletter API-data innen 30 dager, men samtaler som flagges for brudd på bruksvilkårene kan lagres i opptil 2 år ([kilde](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)).
