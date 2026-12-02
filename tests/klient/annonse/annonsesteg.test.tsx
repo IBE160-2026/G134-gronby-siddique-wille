@@ -4,12 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { tomOkt, type Okt } from "@/kjerne/okt";
 import type { Handling } from "@/klient/okt/reducer";
 
-// Annonsesteg testes uten DOM: økten, navigasjonen og selve kravkallet er
-// falske, og `Annonseflate` fanger propsene slik at koblingen kan leses av.
+// Annonsesteg testes uten DOM: økten og navigasjonen er falske, og `Annonseflate` fanger propsene slik at koblingen kan leses av.
 let okt: Okt;
 const dispatch = vi.fn<(h: Handling) => void>();
 const push = vi.fn();
-const startKravuttrekk = vi.fn<(okt: Okt, tekst: string, valg: unknown) => Promise<void>>(async () => {});
 let props: {
   verdi: string;
   last?: boolean;
@@ -18,16 +16,11 @@ let props: {
 
 vi.mock("@/klient/okt/kontekst", () => ({ useOkt: () => okt, useOktDispatch: () => dispatch }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
-vi.mock("@/klient/annonse/api", () => ({ hentKrav: vi.fn() }));
 vi.mock("@/klient/annonse/annonseflate", () => ({
   Annonseflate: (p: typeof props) => {
     props = p;
     return null;
   },
-}));
-vi.mock("@/klient/annonse/kravuttrekk", async (original) => ({
-  ...(await original<typeof import("@/klient/annonse/kravuttrekk")>()),
-  startKravuttrekk,
 }));
 
 const { Annonsesteg } = await import("@/klient/annonse/annonsesteg");
@@ -50,19 +43,19 @@ describe("Annonsesteg", () => {
     expect(props.last).toBe(true);
   });
 
-  it("demo: «Finn krav» sender testannonse A, så går den til /krav", () => {
+  it("demo: «Finn krav» lagrer testannonse A, så går den til /krav", () => {
     vis("demo", "en gammel annonse");
     props.onFinnKrav();
-    expect(startKravuttrekk).toHaveBeenCalledTimes(1);
-    expect(startKravuttrekk.mock.calls[0][1]).toBe(DEMO);
+    expect(dispatch).toHaveBeenCalledTimes(1);
+    expect(dispatch).toHaveBeenCalledWith({ type: "settAnnonse", tekst: DEMO });
     expect(push).toHaveBeenCalledWith("/krav");
   });
 
-  it("ekte: feltet viser studentens annonse, er redigerbart og sender utkastet", () => {
+  it("ekte: feltet viser studentens annonse, er redigerbart og lagrer utkastet", () => {
     vis("ekte", "min egen annonse");
     expect(props.verdi).toBe("min egen annonse");
     expect(props.last).toBe(false);
     props.onFinnKrav();
-    expect(startKravuttrekk.mock.calls[0][1]).toBe("min egen annonse");
+    expect(dispatch).toHaveBeenCalledWith({ type: "settAnnonse", tekst: "min egen annonse" });
   });
 });

@@ -40,7 +40,7 @@ export function Appskall({
 }: AppskallProps) {
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border px-8 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border px-4 py-3 md:px-8 md:py-4">
         <span className="type-display-sm">Erfaringsgruven</span>
         <Stegindikator aktivt={aktivt} fullforte={fullforte} onVelg={onVelgSteg} />
         <Button variant="outline" size="lg" onClick={onNyOkt}>

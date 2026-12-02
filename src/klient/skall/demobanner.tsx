@@ -8,7 +8,7 @@ export function Demobanner() {
   return (
     <div
       role="note"
-      className="border-b border-border bg-muted px-8 py-2 text-center text-sm text-foreground"
+      className="border-b border-border bg-muted px-4 py-2 md:px-8 text-center text-sm text-foreground"
     >
       {DEMOBANNER}
     </div>

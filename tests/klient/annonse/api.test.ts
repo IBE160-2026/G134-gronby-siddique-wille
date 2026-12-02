@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { tomOkt, type Okt } from "@/kjerne/okt";
 import { MAKS_TEKST_TEGN } from "@/kjerne/regler";
 import { FEILKODER, KravForesporsel } from "@/kjerne/skjema";
-import { hentKrav, lagKravForesporsel } from "@/klient/annonse/api";
-import { oktReducer } from "@/klient/okt/reducer";
+import { hentKrav, lagKravForesporsel, sendKrav } from "@/klient/annonse/api";
+import { oktReducer, type Handling } from "@/klient/okt/reducer";
 
 const startet = (): Okt => ({ ...tomOkt(), modus: "demo" });
 
@@ -89,5 +89,100 @@ describe("hentKrav", () => {
       ok: false,
       kode: "ukjent",
     });
+  });
+});
+
+describe("sendKrav (story 2.6)", () => {
+  const ANNONSE = "a".repeat(200);
+  const svar = { krav: [{ tekst: "A" }, { tekst: "B" }] };
+  const json = (kropp: unknown, status = 200) =>
+    vi.fn(async () => new Response(JSON.stringify(kropp), { status }));
+  const feilSvar = { feil: { kode: "modell_feil" } };
+
+  /** Økten etter «Finn krav»: annonsen lagret, krav ennå ikke satt. */
+  const etterFinnKrav = () => oktReducer(startet(), { type: "settAnnonse", tekst: ANNONSE });
+
+  it("ved ok dispatches settKrav med versjonen som ble sendt", async () => {
+    const okt = etterFinnKrav();
+    const handlinger: Handling[] = [];
+    const resultat = await sendKrav(lagKravForesporsel(okt), (h) => void handlinger.push(h), {
+      fetch: json(svar),
+    });
+    expect(resultat).toEqual({ ok: true });
+    expect(handlinger).toEqual([{ type: "settKrav", versjon: okt.versjon, krav: svar.krav }]);
+  });
+
+  it("svaret gir K1, K2 i økten, og tom liste gir krav = []", async () => {
+    for (const [kropp, forventet] of [
+      [svar, ["K1", "K2"]],
+      [{ krav: [] }, []],
+    ] as const) {
+      let okt = etterFinnKrav();
+      await sendKrav(lagKravForesporsel(okt), (h) => void (okt = oktReducer(okt, h)), {
+        fetch: json(kropp),
+      });
+      expect(okt.krav?.map((k) => k.id)).toEqual(forventet);
+    }
+  });
+
+  it("ved feil dispatches ingenting, og annonseteksten bevares", async () => {
+    for (const fetch of [
+      json(feilSvar, 502),
+      json(feilSvar, 503),
+      json("ikke et svar", 200),
+      vi.fn(async () => {
+        throw new TypeError("offline");
+      }),
+    ]) {
+      let okt = etterFinnKrav();
+      const for_ = okt;
+      const resultat = await sendKrav(lagKravForesporsel(okt), (h) => void (okt = oktReducer(okt, h)), {
+        fetch,
+      });
+      expect(resultat.ok).toBe(false);
+      expect(okt).toBe(for_);
+      expect(okt.annonse).toBe(ANNONSE);
+      expect(okt.krav).toBeNull();
+    }
+  });
+
+  it("ny forespørsel etter feil («Prøv igjen») bruker samme annonse og versjon", async () => {
+    const okt = etterFinnKrav();
+    const foresporsel = lagKravForesporsel(okt);
+    const handlinger: Handling[] = [];
+    const dispatch = (h: Handling) => void handlinger.push(h);
+    expect((await sendKrav(foresporsel, dispatch, { fetch: json(feilSvar, 503) })).ok).toBe(false);
+    expect(await sendKrav(lagKravForesporsel(okt), dispatch, { fetch: json(svar) })).toEqual({
+      ok: true,
+    });
+    expect(handlinger).toHaveLength(1);
+    expect(lagKravForesporsel(okt)).toEqual(foresporsel);
+  });
+
+  it("avbrutt kall dispatcher ingenting og gir «avbrutt»", async () => {
+    const kontroller = new AbortController();
+    const okt = etterFinnKrav();
+    const handlinger: Handling[] = [];
+    const fetch = vi.fn(async () => {
+      kontroller.abort();
+      return new Response(JSON.stringify(svar));
+    });
+    const resultat = await sendKrav(lagKravForesporsel(okt), (h) => void handlinger.push(h), {
+      fetch,
+      signal: kontroller.signal,
+    });
+    expect(resultat).toEqual({ ok: false, kode: "avbrutt" });
+    expect(handlinger).toEqual([]);
+  });
+
+  it("svar etter at annonsen er endret mens kallet pågikk, forkastes (AD-14)", async () => {
+    let okt = etterFinnKrav();
+    const fetch = vi.fn(async () => {
+      okt = oktReducer(okt, { type: "settAnnonse", tekst: ANNONSE + "b" });
+      return new Response(JSON.stringify(svar));
+    });
+    await sendKrav(lagKravForesporsel(okt), (h) => void (okt = oktReducer(okt, h)), { fetch });
+    expect(okt.annonse).toBe(ANNONSE + "b");
+    expect(okt.krav).toBeNull();
   });
 });

@@ -222,3 +222,7 @@
 - source_spec: `_bmad-output/specs/spec-3-4-vis-i-samtalen/SPEC.md`
   summary: Rullingen i Chatlogg (bunnen på Samtale, og det markerte svaret uten bunnfølging i «Vis i samtalen») og fokus/Esc i Sheet har ingen automatisk test. Begge krever DOM-testmiljø og sjekkes manuelt til det finnes.
   evidence: Verification Gap, Blind Hunter og Acceptance Auditor.
+
+## Deferred from: code review of spec-5-4-manglende-demodata (2026-12-01)
+
+- Ingen test av `src/app/page.tsx` (henting av status og `setStatus`). Krever DOM-miljø (jsdom/testing-library), som repoet ikke har. Atferden fantes fra story 1.6.

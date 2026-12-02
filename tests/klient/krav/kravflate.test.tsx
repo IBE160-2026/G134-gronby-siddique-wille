@@ -2,7 +2,7 @@ import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { IKKE_STARTET, INGEN_KRAV, LESER_ANNONSEN } from "@/kjerne/kravliste";
+import { IKKE_STARTET, INGEN_KRAV, KRAV_FEILTEKST, LESER_ANNONSEN } from "@/kjerne/kravliste";
 import { tomOkt, type Okt } from "@/kjerne/okt";
 import { MIN_ANNONSE_TEGN } from "@/kjerne/regler";
 import { Kravflate } from "@/klient/krav/kravflate";
@@ -15,7 +15,18 @@ vi.mock("@/klient/okt/kontekst", () => ({
   useOkt: () => okt,
   useOktDispatch: () => vi.fn(),
 }));
-const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+const { push, tilstandsvalg } = vi.hoisted(() => ({
+  push: vi.fn(),
+  tilstandsvalg: { feilet: false },
+}));
+// `Kravflate` kalles som funksjon i klikk-testene, uten React-render. Effekten
+// (kallet til /api/krav) dekkes av sendKrav-testene; `feilet` styres herfra.
+vi.mock("react", async (original) => ({
+  ...(await original<typeof import("react")>()),
+  useState: (start: unknown) => [typeof start === "boolean" ? tilstandsvalg.feilet : start, vi.fn()],
+  useEffect: vi.fn(),
+}));
+vi.mock("sonner", () => ({ toast: { error: vi.fn(), dismiss: vi.fn() } }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
 const ANNONSE = "Vi søker en medarbeider. ".repeat(Math.ceil(MIN_ANNONSE_TEGN / 20));
@@ -91,6 +102,7 @@ const punkter = (html: string) =>
 describe("Kravflate (FR-4, UX-DR10)", () => {
   beforeEach(() => {
     okt = tomOkt();
+    tilstandsvalg.feilet = false;
     push.mockClear();
   });
 
@@ -179,5 +191,42 @@ describe("Kravflate (FR-4, UX-DR10)", () => {
     okt = kjor(medKrav, { type: "settAnnonse", tekst: ANNONSE });
     expect(okt).toBe(medKrav);
     expect(punkter(vis())).toEqual(KRAV);
+  });
+
+  describe("feil ved kravuttrekk (story 2.6)", () => {
+    const venter = () => kjor(tomOkt(), { type: "startOkt", modus: "ekte" }, { type: "settAnnonse", tekst: ANNONSE });
+
+    it("feilet: feilteksten står i statusregionen, skjelettet er borte og «Prøv igjen» er primær", () => {
+      okt = venter();
+      tilstandsvalg.feilet = true;
+      const html = vis();
+      expect(html).toMatch(new RegExp(`role="status"[^>]*>${KRAV_FEILTEKST}<`));
+      expect(html).not.toContain(LESER_ANNONSEN);
+      expect(html).not.toContain("motion-safe:animate-pulse");
+      expect(knapper(html)).toEqual(["Tilbake", "Prøv igjen"]);
+      expect(erPrimar(knapp(html, "Prøv igjen"))).toBe(true);
+    });
+
+    it("feilet: annonseteksten ligger urørt i økten, og «Tilbake» går til annonse", () => {
+      okt = venter();
+      tilstandsvalg.feilet = true;
+      expect(okt.annonse).toBe(ANNONSE);
+      klikk("Tilbake");
+      expect(push).toHaveBeenCalledWith("/annonse");
+    });
+
+    it("uten feil står det ingen «Prøv igjen»", () => {
+      okt = venter();
+      expect(knapper(vis())).toEqual(["Tilbake"]);
+    });
+
+    it("tom kravliste er ikke en feil: meldingen, ingen «Prøv igjen»", () => {
+      okt = oktMedKrav([]);
+      tilstandsvalg.feilet = true;
+      const html = vis();
+      expect(html).toContain(INGEN_KRAV);
+      expect(html).not.toContain(KRAV_FEILTEKST);
+      expect(knapper(html)).toEqual(["Tilbake"]);
+    });
   });
 });

@@ -250,6 +250,46 @@ describe("Bevistabellflate – «Vis i samtalen» (UX-DR14, story 3.4)", () => {
   });
 });
 
+describe("Bevistabellflate – «Eksporter» (FR-8, story 4.2)", () => {
+  const knappetekster = (html: string) =>
+    [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].map((k) => tekst(k[1]));
+  /** Knappene i bunnen, etter listen med rader. */
+  const bunnknapper = (html: string) => {
+    const deler = html.split("</ul>");
+    expect(deler.length).toBeGreaterThan(1);
+    return knappetekster(deler.at(-1)!);
+  };
+
+  it("ferdig tabell: «Tilbake» og så «Eksporter», som åpner en dialog", () => {
+    okt = oktMedTabell();
+    const html = vis();
+    expect(bunnknapper(html)).toEqual(["Tilbake", "Eksporter"]);
+    const eksporter = html.match(/<button\b[^>]*>Eksporter<\/button>/)?.[0] ?? "";
+    expect(eksporter).toContain('aria-haspopup="dialog"');
+    expect(eksporter).toMatch(/\bbg-primary\b/);
+  });
+
+  it("vises også når ingen krav er dekket", () => {
+    okt = {
+      ...oktMedTabell(),
+      bevistabell: ["K1", "K2", "K3"].map((kravId) => ({ kravId, bevis: [], refleksjonsforslag: "" })),
+    };
+    expect(bunnknapper(vis())).toContain("Eksporter");
+  });
+
+  it("vises ikke mens tabellen bygges", () => {
+    okt = { ...oktMedTabell(), bevistabell: null };
+    expect(knappetekster(vis())).not.toContain("Eksporter");
+  });
+
+  it("vises ikke når det ikke finnes krav", () => {
+    for (const krav of [null, []]) {
+      okt = { ...oktMedTabell(), krav, bevistabell: null };
+      expect(knappetekster(vis())).not.toContain("Eksporter");
+    }
+  });
+});
+
 describe("Bevistabellflate – andre tilstander", () => {
   it("venter: «Kobler krav til erfaringene dine …» i statusregionen, ingen rader", () => {
     okt = { ...oktMedTabell(), bevistabell: null };
