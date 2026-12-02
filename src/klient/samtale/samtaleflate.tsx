@@ -11,6 +11,7 @@ import { useOkt, useOktDispatch } from "@/klient/okt/kontekst";
 import { lagForesporsel, sendSamtale, tilMeldinger, type SendtSvar } from "./api";
 import { Chatinput } from "./chatinput";
 import { Chatlogg } from "./chatlogg";
+import { Erfaringsstripe } from "./erfaringsstripe";
 import { hentNesteDemosvar, nesteManussvar } from "./demo";
 import { Samtalehandlinger } from "./samtalehandlinger";
 import { Sidepanel } from "./sidepanel";
@@ -155,11 +156,13 @@ export function Samtaleflate() {
   const manusFerdig = manus !== null && nesteManussvar(manus, okt.logg) === null;
 
   return (
-    // To kolonner: chatten til venstre, erfaringskortene til høyre (story 1.9).
-    // Sidepanelet leser økten selv og oppdateres når `mottaSamtaleSvar` fletter
-    // inn endringene.
-    <div className="flex min-h-0 flex-1 overflow-hidden">
-      <div className="mx-auto flex min-h-0 w-full max-w-chat-max flex-1 flex-col gap-5 px-6 py-6">
+    // `lg`+: chatten til venstre, erfaringskortene til høyre (story 1.9). Under
+    // `lg` er det én kolonne, med erfaringene i en stripe (`md`) eller en `Sheet`
+    // (under `md`) over chatten (story 1.17). Sidepanelet leser økten selv og
+    // oppdateres når `mottaSamtaleSvar` fletter inn endringene.
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      <Erfaringsstripe />
+      <div className="mx-auto flex min-h-0 w-full max-w-chat-max flex-1 flex-col gap-5 px-4 py-4 md:px-6 md:py-6">
         <Chatlogg meldinger={meldinger} venter={venter} className="min-h-0 flex-1" />
         {loggFull && (
           <p className="text-sm text-muted-foreground">
@@ -192,7 +195,7 @@ export function Samtaleflate() {
         )}
         <Samtalehandlinger venter={venter} />
       </div>
-      <aside aria-label="Erfaringer" className="w-side-panel shrink-0 border-l border-border px-4">
+      <aside aria-label="Erfaringer" className="hidden w-side-panel shrink-0 border-l border-border px-4 lg:block">
         <Sidepanel />
       </aside>
     </div>

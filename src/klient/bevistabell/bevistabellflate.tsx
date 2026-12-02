@@ -90,7 +90,7 @@ export function Bevistabellflate() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-column-max flex-col gap-section-gap px-6 py-10">
+      <div className="mx-auto flex w-full max-w-column-max flex-col gap-section-gap px-4 py-6 md:px-6 md:py-10">
         <div className="flex flex-col gap-2">
           <h1 className="type-display-sm">{bevisoverskrift(rader)}</h1>
           {harTabell && !ingenDekketTabell && (

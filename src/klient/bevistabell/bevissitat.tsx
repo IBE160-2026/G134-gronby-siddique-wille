@@ -8,7 +8,7 @@
  */
 export function Bevissitat({ sitat }: { sitat: string }) {
   return (
-    <blockquote className="type-quote border-l-[3px] border-quote-mark pl-4 italic">
+    <blockquote className="type-quote border-l-[3px] border-quote-mark pl-4 italic break-words">
       <p>
         <span className="sr-only">Ditt svar: </span>
         <span aria-hidden="true">«</span>
