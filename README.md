@@ -12,7 +12,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 ## Status
 
-Planleggingen er ferdig, og byggingen er i gang (Epic 1). Fremdriften står i [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml).
+Planleggingen er ferdig, og alle epics unntatt de valgfrie evalueringstestene mot ekte modell (story 5.3) er bygget og merget: samtale, kravuttrekk, bevistabell og eksport. Demomodusen går gjennom hele flyten uten API-nøkkel. Fremdriften står i [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml).
 
 ## Arbeidsfordeling
 
