@@ -77,8 +77,8 @@ development_status:
 
   epic-4: backlog
   4-1-eksportfunksjon-i-kjernen: review
-  4-2-eksportdialog-med-forhåndsvisning-og-kopiering: backlog
-  4-3-nedlasting-av-txt-og-feilhåndtering-ved-kopiering: backlog
+  4-2-eksportdialog-med-forhåndsvisning-og-kopiering: review
+  4-3-nedlasting-av-txt-og-feilhåndtering-ved-kopiering: review
   epic-4-retrospective: optional
 
   epic-5: backlog

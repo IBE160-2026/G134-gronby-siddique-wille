@@ -62,3 +62,6 @@
 - [ ] 2026-11-29 [story-3-3-kravrad-dekket](990-2026-11-29-16-55-25-story-3-3-kravrad-dekket.md) — Story 3.4/3.5/3.8 bygger på de merkede plassholderne i kravraddekket.tsx, kravradhull.tsx og venteteksten
 - [ ] 2026-11-29 [story-3-5-kravrad-hull](989-2026-11-29-17-07-26-story-3-5-kravrad-hull.md) — Sjekk hull-raden på Bevistabell i nettleser (sandtone, stiplet kant, forslag, smal skjerm)
 - [ ] 2026-11-29 [story-3-4-vis-i-samtalen](988-2026-11-29-17-25-03-story-3-4-vis-i-samtalen.md) — Sjekk «Vis i samtalen» i nettleser: Sheet fra høyre, rullet til og fokus på markert svar, Esc gir fokus tilbake til lenken, og Samtale ruller fortsatt til bunnen (ingen DOM-test)
+- [ ] 2026-12-01 [story-4-2-4-3-eksportdialog](987-2026-12-01-18-38-10-story-4-2-4-3-eksportdialog.md) — Sjekk eksportdialogen i nettleser: Esc/fokusretur, Kopier + innliming, Last ned .txt (også Safari), blokkert utklippstavle gir feiltoast og markert tekst
+- [ ] 2026-12-01 [story-4-2-4-3-eksportdialog](987-2026-12-01-18-38-10-story-4-2-4-3-eksportdialog.md) — UX: feiltekst hvis «Last ned .txt» feiler (`lastNedTekst` har ingen feilhåndtering i dag)
+- [ ] 2026-12-01 [story-4-2-4-3-eksportdialog](987-2026-12-01-18-38-10-story-4-2-4-3-eksportdialog.md) — Ingen automatisk test av tittel, beskrivelse og «Lukk» i eksportdialogen (portal rendres ikke på server)
