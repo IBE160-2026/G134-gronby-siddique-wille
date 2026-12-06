@@ -1,10 +1,14 @@
 import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 // Modulgrensene i eslint.config.mjs (AD: kjerne er ren, klient importerer aldri server).
 const rot = fileURLToPath(new URL("../../", import.meta.url));
 const eslint = new ESLint({ cwd: rot });
+
+// Første ESLint-kall laster hele konfigurasjonen og kan passere 5 s under
+// belastning. `vi.setConfig` gjelder bare denne filen, ikke globalt.
+vi.setConfig({ testTimeout: 30_000 });
 
 async function begrensedeImporter(kilde: string, filePath: string): Promise<number> {
   const [resultat] = await eslint.lintText(kilde, { filePath: `${rot}${filePath}` });
