@@ -14,7 +14,8 @@ Rydde opp i status på ny branch `chore-rikke-opprydding` fra main: lukke Å-1 i
 - `.logs/thea-wille/issues.md`: Å-1 (stack) lukket, løst 2026-11-23 (Next.js 16, kapittel 6). Dette var den eneste åpne forekomsten; Rikkes egen issues.md hadde det allerede lukket.
 - `.logs/rikke-v-gronby/issues.md`: arkitekturgodkjenning (Thea og Victoria, 4. nov), 30 dagers sletting av API-data og Node 26 sto allerede; ingen endring.
 - Commit 5bd9af8 (README + Theas issues.md). Ingen kodeendringer.
+- Avklart: ved feilet modellkall returneres feilsvar (AD-15); AD-7 krever ingen reserve der.
 - Kontroll mot AD-7: koden stemmer. Reservetekst gjelder bare når modellen gir tomt/manglende forslag; feilet modellkall gir feilsvar (AD-15), ingen reserve.
 
 ### Åpne punkter
-- Avklare om AD-7 skal kreve reservetekst også når hele modellkallet feiler (i dag gir det feilsvar etter AD-15, og spinen krever det ikke).
+Ingen.
