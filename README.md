@@ -45,7 +45,7 @@ Prosjektet er bygget med BMAD-metoden og Claude Code. Sporene etter prosessen li
 - [`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/): spesifikasjon per story, epic-kontekst og [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)
 - [`docs/epics.md`](docs/epics.md): epics og stories
 - [`.logs/`](.logs/): en øktlogg per medlem og story, med hva KI gjorde, hva vi rettet og hvilke valg vi tok
-- [Pull requests](https://github.com/IBE160-2026/G134-gronby-siddique-wille/pulls?q=is%3Apr): hver story kommer inn via en PR som minst to andre godkjenner. Kodegjennomgangen står i PR-kommentarene.
+- [Pull requests](https://github.com/IBE160-2026/G134-gronby-siddique-wille/pulls?q=is%3Apr): hver story kommer inn via en PR som de andre gjennomgår, de fleste med to godkjenninger. Kodegjennomgangen står i PR-kommentarene.
 - [`.claude/skills/`](.claude/skills/) og [`_bmad/`](_bmad/): BMAD-rammeverket og skillene vi brukte
 
 ## Kjøre appen
