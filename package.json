@@ -12,6 +12,7 @@
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
     "test": "vitest run",
+    "eval": "vitest run -c vitest.eval.config.mts",
     "kontrast": "node scripts/kontrast.mjs"
   },
   "dependencies": {
