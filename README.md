@@ -20,7 +20,7 @@ Planleggingen er ferdig, og byggingen er i gang (Epic 1). Fremdriften står i [s
 |---|---|---|
 | BMAD-installasjon, product brief og PRD-utkast | Thea | Ferdig |
 | UX | Victoria | Ferdig |
-| Arkitektur og testsett | Rikke | Ferdig, godkjent av gruppen 4. november (e-post) |
+| Arkitektur og testsett | Rikke | Ferdig |
 | Arbeidsfordeling | Alle | Skriftlig bekreftet 3. november (e-post) | 
 | Gjennomgang av PRD og antagelser | Alle | Ferdig (5. november) |
 | Epics og stories | Alle | Ferdig (final) |
