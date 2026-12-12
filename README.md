@@ -37,6 +37,17 @@ Planleggingen er ferdig, og alle epics unntatt de valgfrie evalueringstestene mo
 - [Testsett A: fiktiv student, annonse og fasit](fixtures/testsett-a/README.md)
 
 
+## Prosess og KI-bruk
+
+Prosjektet er bygget med BMAD-metoden og Claude Code. Sporene etter prosessen ligger i repoet:
+
+- [`prompts/`](prompts/): promptene appen sender til modellen (samtale, kravuttrekk, bevis)
+- [`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/): spesifikasjon per story, epic-kontekst og [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)
+- [`docs/epics.md`](docs/epics.md): epics og stories
+- [`.logs/`](.logs/): en øktlogg per medlem og story, med hva KI gjorde, hva vi rettet og hvilke valg vi tok
+- [Pull requests](https://github.com/IBE160-2026/G134-gronby-siddique-wille/pulls?q=is%3Apr): hver story kommer inn via en PR som de andre gjennomgår, de fleste med to godkjenninger. Kodegjennomgangen står i PR-kommentarene.
+- [`.claude/skills/`](.claude/skills/) og [`_bmad/`](_bmad/): BMAD-rammeverket og skillene vi brukte
+
 ## Kjøre appen
 
 Appen kjører bare lokalt på din egen maskin. Den har ingen innlogging, database eller hosting.
@@ -72,10 +83,30 @@ Andre kommandoer:
 
 | Kommando | Hva den gjør |
 |---|---|
+| `npm test` | Kjører alle automatiske tester (Vitest) |
 | `npm run lint` | Sjekker koden med ESLint |
 | `npm run build` | Kjører kontrastsjekken, lager et produksjonsbygg og sjekker TypeScript |
 | `npm start` | Kjører produksjonsbygget på `127.0.0.1` (etter `npm run build`) |
 | `npm run kontrast` | Sjekker at fargeparene i temaet oppfyller WCAG 2.2 AA-kontrast |
+
+### Mappestruktur
+
+| Mappe | Innhold |
+|---|---|
+| `src/app/` | Sidene og API-rutene (Next.js App Router) |
+| `src/components/` | Grensesnittkomponenter |
+| `src/kjerne/` | Ren forretningslogikk uten rammeverk: terskelregler, sitatsjekk (AD-6), bevistabell, eksport |
+| `src/klient/` | Tilstand og logikk i nettleseren |
+| `src/server/` | Modelladapter og serverkode. Bare her leses API-nøkkelen |
+| `tests/` | Automatiske tester, speilet etter `src/` |
+| `fixtures/` | Testsett A: fiktiv student, annonse og lagrede modellsvar |
+| `docs/` | Planleggingsdokumenter |
+
+### Testing
+
+`npm test` kjører testene uten API-nøkkel og uten nettverk, siden de bruker de lagrede svarene i `fixtures/testsett-a/`. Testene dekker kjernen (terskelregler, sitatsjekken som avviser oppdiktede bevis, bevistabell og eksport), API-kontrakten og grensesnittet. `npm run lint` og `npm run build` kjøres før hver PR.
+
+Tester mot ekte modell er ikke automatisert. Demomodus (se under) og en manuell gjennomgang av demoflyten dekker det vi ikke tester automatisk.
 
 ### Demomodus uten API-nøkkel
 
