@@ -106,7 +106,7 @@ Andre kommandoer:
 
 `npm test` kjører testene uten API-nøkkel og uten nettverk, siden de bruker de lagrede svarene i `fixtures/testsett-a/`. Testene dekker kjernen (terskelregler, sitatsjekken som avviser oppdiktede bevis, bevistabell og eksport), API-kontrakten og grensesnittet. `npm run lint` og `npm run build` kjøres før hver PR.
 
-Tester mot ekte modell er ikke automatisert. Demomodus (se under) og en manuell gjennomgang av demoflyten dekker det vi ikke tester automatisk.
+Tester mot den ekte modellen er valgfrie og kjøres med `npm run eval`. De krever din egen `ANTHROPIC_API_KEY` i `.env.local`, og bruk av API-et koster penger. Demomodus (se under) og en manuell gjennomgang av demoflyten dekker det vi ikke tester automatisk.
 
 ### Demomodus uten API-nøkkel
 
