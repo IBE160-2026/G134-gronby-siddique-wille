@@ -81,9 +81,9 @@ development_status:
   4-3-nedlasting-av-txt-og-feilhåndtering-ved-kopiering: done
   epic-4-retrospective: optional
 
-  epic-5: in-progress
+  epic-5: done
   5-1-sammenhengende-demoscript-gjennom-hele-flyten: done
   5-2-readme-med-demomodus-og-k5-forklaring-for-sensor: done
-  5-3-valgfrie-evalueringstester-mot-ekte-modell: backlog
+  5-3-valgfrie-evalueringstester-mot-ekte-modell: done
   5-4-manglende-demodata: done
   epic-5-retrospective: optional
